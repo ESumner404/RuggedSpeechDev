@@ -9,3 +9,4 @@ fonts/fonts.css
 .voice/
 audio/cues.json
 audio/durations.json
+audio/spoken.txt
