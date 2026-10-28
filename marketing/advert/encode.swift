@@ -7,16 +7,20 @@ import CoreImage
 let args = CommandLine.arguments
 let framesDir = args[1], audioPath = args[2], outPath = args[3]
 let fps: Int32 = 30
-let width = 1920, height = 1080
+// WIDTH, HEIGHT and BITRATE can be set for a smaller copy for the website (for example WIDTH=1280 HEIGHT=720 BITRATE=3500000).
+let env = ProcessInfo.processInfo.environment
+let width = Int(env["WIDTH"] ?? "") ?? 1920, height = Int(env["HEIGHT"] ?? "") ?? 1080
+let bitrate = Int(env["BITRATE"] ?? "") ?? 14_000_000
 
 let files = try! FileManager.default.contentsOfDirectory(atPath: framesDir).filter { $0.hasSuffix(".jpg") }.sorted()
 print("frames:", files.count)
 try? FileManager.default.removeItem(atPath: outPath)
 let writer = try! AVAssetWriter(outputURL: URL(fileURLWithPath: outPath), fileType: .mp4)
+writer.shouldOptimizeForNetworkUse = true
 let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: [
   AVVideoCodecKey: AVVideoCodecType.h264,
   AVVideoWidthKey: width, AVVideoHeightKey: height,
-  AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 14_000_000, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel, AVVideoExpectedSourceFrameRateKey: 30],
+  AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: bitrate, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel, AVVideoExpectedSourceFrameRateKey: 30],
 ])
 videoInput.expectsMediaDataInRealTime = false
 let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: videoInput, sourcePixelBufferAttributes: [
