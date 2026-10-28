@@ -1,6 +1,6 @@
 # The 60 second advert
 
-`advert.html` is the whole film: a timeline of animations that can be set to any moment (`seek(t)`), so each frame is
+`advert.html` is the whole film, one day in the life of a child using the app (breakfast, school, feelings, play), with the tablet fixed in one place while the day changes around it: a timeline of animations that can be set to any moment (`seek(t)`), so each frame is
 exact. The pictures in it are the real app (taken by `tests/e2e/advert-shots.spec.ts`), a real Apple TV and Apple Watch
 screenshot from the simulators, and the photo from the website. The voices are Piper, a small neural text to speech that runs on the Mac with no internet once it is set up: Cori, a calm British woman, narrates, and Poppy is the voice the child's device speaks in. The music and tap
 sounds are made in `audio/mix.py`. Photographs are the real tablet in a garden, on a kitchen table and on a sofa at night (`assets/`, from the website).

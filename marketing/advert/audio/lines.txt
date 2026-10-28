@@ -1,12 +1,14 @@
-n01|narrator|In the UK, one point nine million children and young people find talking hard.
-n02|narrator|More than seven hundred thousand are autistic. Thousands who could use a communication aid are still waiting.
-n03|narrator|This is Rugged Speech. A free communication app, built to be dropped.
-n04|narrator|Press a word. Build a sentence, one tap at a time.
+n01|narrator|Everyone has something to say.
+n02|narrator|But for one point nine million children and young people in the UK, finding the words is hard.
+n03|narrator|This is Rugged Speech. Free, and built to be dropped.
+n04|narrator|In the morning, a sentence is one tap at a time.
 a01|app|I like juice.
-n05|narrator|Say how you feel. Show where it hurts.
+n05|narrator|At school, what is now, and what is next, is always on the screen.
+n06|narrator|When it all feels too big, say how you feel.
+n06b|narrator|Show where it hurts.
 a02|app|I'm worried. A lot.
 a03|app|My tummy hurts a lot.
-n06|narrator|Games with no scores, and no clocks. Draw, snap, play the piano, even decorate a tree.
-n07|narrator|School Mode gives staff a timetable, lessons and targets. The child sees what is now, and what is next.
-n08|narrator|One app for Windows, Mac, iPad, iPhone, Apple Watch and Apple TV.
-n09|narrator|No Wi-Fi. No accounts. Buttons that never move. Free, at ruggedspeech dot dev.
+n07|narrator|Then there is time to play. No scores. No clocks.
+n08|narrator|On Windows, Mac, iPad, iPhone, Apple Watch and Apple TV, linked at home.
+n09|narrator|The buttons never move. Wherever you are, the same words are waiting.
+n10|narrator|Rugged Speech. Free, at ruggedspeech dot dev.
