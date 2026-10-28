@@ -2,8 +2,8 @@
 
 `advert.html` is the whole film, one day in the life of a child using the app (breakfast, school, feelings, play), with the tablet fixed in one place while the day changes around it: a timeline of animations that can be set to any moment (`seek(t)`), so each frame is
 exact. The pictures in it are the real app (taken by `tests/e2e/advert-shots.spec.ts`), a real Apple TV and Apple Watch
-screenshot from the simulators, and the photo from the website. The voices are Piper, a small neural text to speech that runs on the Mac with no internet once it is set up: Cori, a calm British woman, narrates, and Poppy is the voice the child's device speaks in. The music (a soft piano, strings, bass, a bell and a little shaker, through a hall) and the quiet tap
-sounds are played by `audio/mix.py`, with no samples. Photographs are the real tablet in a garden, on a kitchen table and on a sofa at night (`assets/`, from the website).
+screenshot from the simulators, and the photo from the website. The voices are Piper, a small neural text to speech that runs on the Mac with no internet once it is set up: Cori, a calm British woman, narrates, and Poppy is the voice the child's device speaks in. The music (a pad, a bass, a plucked arpeggio and a soft beat, with no echo) and the quiet tap
+sounds are made by `audio/mix.py`, with no samples. Photographs are the real tablet in a garden, on a kitchen table and on a sofa at night (`assets/`, from the website).
 
 The figures on screen, and where they come from (check them again before using the film after a year):
 
@@ -24,7 +24,7 @@ bash audio/setup-voice.sh                                    # once: Piper and t
 node render.mjs preview 3 21 41                              # a few pictures to look at, in preview/
 node render.mjs                                              # all 1800 frames (30 a second), and where each voice line starts (audio/cues.json)
 
-.voice/bin/python3 audio/mix.py                              # voice, music and tap sounds into audio/mix.wav
+python3 audio/mix.py                                         # voice, music and tap sounds into audio/mix.wav
 swift encode.swift frames audio/mix.wav out/advert.mp4       # H.264 and AAC, with the Mac's own encoder
 ```
 
