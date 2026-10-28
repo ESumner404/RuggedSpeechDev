@@ -37,4 +37,5 @@ if (mode === 'preview') {
 }
 const sfx = await page.evaluate(() => window.SFX);
 writeFileSync(join(here, 'audio', 'sfx.json'), JSON.stringify(sfx));
+writeFileSync(join(here, 'audio', 'cues.json'), JSON.stringify(await page.evaluate(() => window.CUES)));
 await browser.close();

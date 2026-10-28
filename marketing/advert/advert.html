@@ -68,6 +68,8 @@ body { font-family: var(--body); color: var(--white); position: relative; }
 const anims = [];
 const texts = [];
 const SFX = []; // [seconds, 'tick' | 'ding' | 'whoosh']
+const CUE = {}; // voice-over line id -> the second it starts (audio/lines.txt)
+const cue = (id, t) => { CUE[id] = t; };
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
 function anim(node, frames, t0, dur, ease = EASE) {
   const a = node.animate(frames, { delay: t0 * 1000, duration: Math.max(dur, 0.001) * 1000, easing: ease, fill: 'both' });
@@ -77,6 +79,7 @@ function anim(node, frames, t0, dur, ease = EASE) {
 }
 window.seek = (t) => { for (const a of anims) a.currentTime = t * 1000; for (const f of texts) f(t); };
 window.SFX = SFX;
+window.CUES = CUE;
 const html = (s) => { const d = document.createElement('div'); d.innerHTML = s.trim(); return d.firstElementChild; };
 const add = (parent, node) => { parent.appendChild(node); return node; };
 const at = (node, style) => { Object.assign(node.style, style); return node; };
@@ -135,6 +138,14 @@ function taps(sc, list, srcW = 1280, srcH = 800) {
     SFX.push([tp.t, 'tick']);
   });
 }
+// A photograph filling the screen, with a slow push in or pull out.
+function photo(parent, file, t0, t1, { pos = '50% 50%', origin = '50% 50%', from = 'scale(1)', to = 'scale(1.1)' } = {}) {
+  const im = at(html(`<img class="abs" src="assets/${file}" alt="">`), { left: 0, top: 0, width: '1920px', height: '1080px', objectFit: 'cover', objectPosition: pos, transformOrigin: origin });
+  parent.appendChild(im);
+  drift(im, t0, t1, from, to);
+  return im;
+}
+const veil = (parent, css) => { const v = at(html('<div class="abs"></div>'), { inset: 0, background: css }); parent.appendChild(v); return v; };
 const tablet = (w) => html(`<div class="tablet" style="width:${w + 44}px"></div>`);
 const sparkle = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1c2.9.9 5 3.5 5 6.7s-2.1 5.800-5 6.700v2.100c4-.9 7-4.500 7-8.800S18 4.100 14 3.200z" fill="#0E1E2F"/></svg>';
 const logoSvg = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><g fill="none" stroke="#FFC72C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 32V14a4 4 0 0 1 4-4h18"/><path d="M68 10h18a4 4 0 0 1 4 4v18"/><path d="M10 68v18a4 4 0 0 0 4 4h18"/><path d="M68 90h18a4 4 0 0 0 4-4V68"/></g><rect x="26" y="30" width="48" height="32" rx="8" fill="#FFFFFF"/><path d="M34 60h12l-12 14z" fill="#FFFFFF"/></svg>`;
@@ -145,17 +156,17 @@ const speakerChip = (small, big, x, y, t) => {
   return c;
 };
 
-// =============== 1. The size of it (0 to 5.8) ===============
+// The voice-over lines start at these seconds (the lines are in audio/lines.txt, n = narrator, a = the app's own voice).
+cue('n01', 0.3); cue('n02', 5.8); cue('n03', 12.0); cue('n04', 16.6); cue('a01', 20.6);
+cue('n05', 23.0); cue('a02', 26.3); cue('a03', 28.7); cue('n06', 31.2); cue('n07', 37.8); cue('n08', 45.5); cue('n09', 52.1);
+
+// =============== 1. The size of it (0 to 5.6): a tablet in a dark room ===============
 {
-  const s = scene('navy', 0, 5.8, 0.2, 0.3);
+  const s = scene('navy', 0, 5.6, 0.2, 0.4);
+  photo(s, 'feelings-night.jpg', 0, 6, { origin: '48% 58%', from: 'scale(1.3)', to: 'scale(1.0)' });
+  veil(s, 'linear-gradient(90deg, rgba(14,30,47,.9) 0%, rgba(14,30,47,.7) 45%, rgba(14,30,47,.18) 100%)');
   const logo = at(html(`<div class="abs">${logoSvg(110)}</div>`), { left: '96px', top: '70px' });
   add(s, logo); fadeIn(logo, 0.1);
-  // quiet speech bubbles, popping in one by one
-  const bubble = (x, y, w, h, t, a = 0.07) => {
-    const b = html(`<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${h * 0.28}px;background:rgba(255,255,255,${a})"></div>`);
-    s.appendChild(b); pop(b, t, 20, 0.6);
-  };
-  bubble(1250, 120, 440, 250, 0.5); bubble(1500, 430, 330, 190, 0.9, 0.05); bubble(1180, 640, 380, 220, 1.3, 0.06); bubble(1620, 760, 200, 130, 1.7, 0.04);
   const eb = at(html('<div class="eyebrow yellow abs">In the UK today</div>'), { left: '96px', top: '260px' });
   add(s, eb); fadeIn(eb, 0.3);
   const num = at(html('<div class="h abs yellow" style="font-size:300px"></div>'), { left: '88px', top: '300px' });
@@ -168,186 +179,204 @@ const speakerChip = (small, big, x, y, t) => {
   const line = at(html('<div class="h abs" style="font-size:78px;width:1300px">children and young people find talking, and understanding words, hard.</div>'), { left: '96px', top: '650px' });
   add(s, line); pop(line, 2.9);
   const src = at(html('<div class="src abs">Speech and Language UK, 2023</div>'), { left: '96px', top: '960px' });
-  add(s, src); fadeIn(src, 4.1);
+  add(s, src); fadeIn(src, 3.9);
 }
 
-// =============== 2. Who could benefit (5.8 to 12.7) ===============
+// =============== 2. Who could benefit (5.6 to 11.8): a tablet on the kitchen table ===============
 {
-  const s = scene('navy', 5.8, 12.7, 0.3, 0.3);
+  const s = scene('navy', 5.6, 11.8, 0.4, 0.3);
+  photo(s, 'feelings-table.jpg', 5.6, 12.1, { origin: '50% 60%', from: 'scale(1)', to: 'scale(1.12)' });
+  const v2 = veil(s, 'linear-gradient(180deg, rgba(14,30,47,.9) 0%, rgba(14,30,47,.84) 100%)');
+  anim(v2, [{ opacity: 0.45 }, { opacity: 1 }], 6.5, 0.6, 'linear');
   const eb = at(html('<div class="eyebrow yellow abs">Who could benefit</div>'), { left: '96px', top: '96px' });
-  add(s, eb); fadeIn(eb, 6.0);
+  add(s, eb); fadeIn(eb, 5.9);
   const h = at(html('<div class="h abs" style="font-size:96px;width:1500px">Many children are still waiting for a voice.</div>'), { left: '96px', top: '150px' });
-  add(s, h); pop(h, 6.1);
-  const mk = (x, n, t, tt, when) => {
-    const c = at(html(`<div class="card"><div class="n">${n}</div><div class="t">${t}</div></div>`), { left: `${x}px`, top: '470px', width: '540px', height: '400px' });
+  add(s, h); pop(h, 6.0);
+  const mk = (x, n, t, when) => {
+    const c = at(html(`<div class="card" style="background:rgba(23,41,60,.9)"><div class="n">${n}</div><div class="t">${t}</div></div>`), { left: `${x}px`, top: '470px', width: '540px', height: '400px' });
     add(s, c); pop(c, when, 60, 0.7); SFX.push([when, 'whoosh']);
     return c;
   };
-  mk(96, '700,000+', 'autistic people in the UK', '', 6.9);
-  mk(690, '316,000', 'people in the UK who could benefit from AAC', '', 8.6);
-  mk(1284, '<span style="font-size:84px">Thousands</span>', 'of children who could use a communication aid still go without', '', 10.2);
+  mk(96, '700,000+', 'autistic people in the UK', 7.0);
+  mk(690, '316,000', 'people in the UK who could benefit from AAC', 8.6);
+  mk(1284, '<span style="font-size:84px">Thousands</span>', 'of children who could use a communication aid still go without', 10.1);
   const src = at(html('<div class="src abs">Beyond Autism · Communication Matters · CYP Now</div>'), { left: '96px', top: '960px' });
-  add(s, src); fadeIn(src, 7.5);
+  add(s, src); fadeIn(src, 7.2);
 }
 
-// =============== 3. Meet Rugged Speech (12.7 to 16.65) ===============
+// =============== 3. Meet Rugged Speech (11.8 to 16.4): the same tablet in a child's hands, in the garden ===============
 {
-  const s = scene('navy', 12.7, 16.65, 0.35, 0.3);
-  const ph = at(html('<img class="abs" src="assets/feelings-held.jpg" alt="">'), { left: 0, top: 0, width: '1920px', height: '1080px', objectFit: 'cover' });
-  add(s, ph); drift(ph, 12.7, 17, 'scale(1.0)', 'scale(1.09)');
-  const veil = at(html('<div class="abs"></div>'), { inset: 0, background: 'linear-gradient(90deg, rgba(14,30,47,.92) 0%, rgba(14,30,47,.72) 55%, rgba(14,30,47,.25) 100%)' });
-  add(s, veil);
+  const s = scene('navy', 11.8, 16.4, 0.45, 0.3);
+  photo(s, 'feelings-held.jpg', 11.8, 16.8, { origin: '70% 55%', from: 'scale(1.0)', to: 'scale(1.1)' });
+  veil(s, 'linear-gradient(90deg, rgba(14,30,47,.92) 0%, rgba(14,30,47,.7) 50%, rgba(14,30,47,.08) 100%)');
   const lg = at(html(`<div class="abs">${logoSvg(150)}</div>`), { left: '110px', top: '250px' });
-  add(s, lg); pop(lg, 13.0);
+  add(s, lg); pop(lg, 12.1);
   const t = at(html('<div class="h abs" style="font-size:170px">Rugged<br>Speech</div>'), { left: '100px', top: '430px' });
-  add(s, t); pop(t, 13.3, 50, 0.7);
+  add(s, t); pop(t, 12.4, 50, 0.7);
   const tag = at(html('<div class="h abs yellow" style="font-size:62px">Free. Built to be dropped.</div>'), { left: '108px', top: '800px' });
-  add(s, tag); pop(tag, 14.4);
+  add(s, tag); pop(tag, 13.9);
 }
 
-// =============== 4. Talk (16.65 to 22.0) ===============
+// =============== 4. Talk (16.4 to 22.8) ===============
 {
-  const s = scene('cream', 16.65, 22.0, 0.3, 0.3);
+  const s = scene('cream', 16.4, 22.8, 0.3, 0.3);
   const eb = at(html('<div class="eyebrow abs" style="color:#E8761A">Talk</div>'), { left: '96px', top: '200px' });
-  add(s, eb); fadeIn(eb, 16.8);
+  add(s, eb); fadeIn(eb, 16.5);
   const h = at(html('<div class="h abs" style="font-size:128px;width:620px;color:#0E1E2F">Press a word. Hear it.</div>'), { left: '96px', top: '250px' });
-  add(s, h); pop(h, 16.85);
+  add(s, h); pop(h, 16.55);
   const p = at(html('<div class="sub abs" style="font-size:44px;width:560px;color:#324559">Build a sentence, one tap at a time. Every word lights up as it is said.</div>'), { left: '96px', top: '700px' });
-  add(s, p); pop(p, 17.3);
+  add(s, p); pop(p, 17.2);
   const tb = at(tablet(1060), { left: '740px', top: '168px' });
   add(s, tb);
-  const sc = screenOf([['talk-0', 0], ['talk-1', 17.7], ['talk-2', 18.6], ['talk-3', 19.45], ['talk-4', 20.1], ['talk-5', 20.75]], 1060);
+  const sc = screenOf([['talk-0', 0], ['talk-1', 17.4], ['talk-2', 18.0], ['talk-3', 18.6], ['talk-4', 19.2], ['talk-5', 19.8]], 1060);
   tb.appendChild(sc);
-  pop(tb, 16.8, 50, 0.7);
+  pop(tb, 16.5, 50, 0.7);
   const T = window.TAPS;
   taps(sc, [
-    { t: 17.7, p: T.talkI }, { t: 18.6, p: T.talkLike }, { t: 19.45, p: T.talkFood }, { t: 20.1, p: T.talkDrinks }, { t: 20.75, p: T.talkJuice }, { t: 21.3, p: T.speak },
+    { t: 17.4, p: T.talkI }, { t: 18.0, p: T.talkLike }, { t: 18.6, p: T.talkFood }, { t: 19.2, p: T.talkDrinks }, { t: 19.8, p: T.talkJuice }, { t: 20.5, p: T.speak },
   ]);
-  const chip = speakerChip('Says', 'I like juice.', 770, 840, 21.3);
-  add(s, chip);
+  add(s, speakerChip('Says', 'I like juice.', 770, 840, 20.5));
 }
 
-// =============== 5. Feelings and My body (22.0 to 26.35) ===============
+// =============== 5. Feelings and My body (22.8 to 31.0) ===============
 {
-  const s = scene('navy', 22.0, 26.35, 0.3, 0.3);
+  const s = scene('navy', 22.8, 31.0, 0.3, 0.3);
   const T = window.TAPS;
   const eb1 = at(html('<div class="eyebrow yellow abs">Feelings</div>'), { left: '96px', top: '120px' });
   const eb2 = at(html('<div class="eyebrow yellow abs">My body</div>'), { left: '1000px', top: '120px' });
-  add(s, eb1); add(s, eb2); fadeIn(eb1, 22.1); fadeIn(eb2, 22.1);
+  add(s, eb1); add(s, eb2); fadeIn(eb1, 22.9); fadeIn(eb2, 22.9);
   const h = at(html('<div class="h abs" style="font-size:70px;width:1600px">Say how you feel, and how much.</div>'), { left: '96px', top: '168px' });
-  add(s, h); pop(h, 22.1);
+  add(s, h); pop(h, 22.9);
   const left = at(tablet(840), { left: '70px', top: '300px' });
-  const sl = screenOf([['feel-0', 0], ['feel-1', 23.0], ['feel-2', 23.7]], 840);
-  left.appendChild(sl); add(s, left); pop(left, 22.2, 50, 0.7);
-  taps(sl, [{ t: 23.0, p: T.worried }, { t: 23.7, p: T.feelALot }]);
+  const sl = screenOf([['feel-0', 0], ['feel-1', 23.5], ['feel-2', 24.1]], 840);
+  left.appendChild(sl); add(s, left); pop(left, 23.0, 50, 0.7);
+  taps(sl, [{ t: 23.5, p: T.worried }, { t: 24.1, p: T.feelALot }]);
   const right = at(tablet(840), { left: '1000px', top: '300px' });
-  const sr = screenOf([['body-0', 0], ['body-1', 23.2], ['body-2', 24.5]], 840);
-  right.appendChild(sr); add(s, right); pop(right, 22.3, 50, 0.7);
-  taps(sr, [{ t: 23.2, p: T.tummy }, { t: 23.85, p: T.hurts }, { t: 24.5, p: T.bodyALot }]);
-  add(s, speakerChip('Says', 'I’m worried. A lot.', 150, 880, 24.0));
-  add(s, speakerChip('Says', 'My tummy hurts a lot.', 1060, 880, 25.2));
+  const sr = screenOf([['body-0', 0], ['body-1', 24.8], ['body-2', 25.8]], 840);
+  right.appendChild(sr); add(s, right); pop(right, 23.1, 50, 0.7);
+  taps(sr, [{ t: 24.8, p: T.tummy }, { t: 25.3, p: T.hurts }, { t: 25.8, p: T.bodyALot }]);
+  add(s, speakerChip('Says', 'I’m worried. A lot.', 150, 880, 26.3));
+  add(s, speakerChip('Says', 'My tummy hurts a lot.', 1060, 880, 28.7));
 }
 
-// =============== 6. Games (26.35 to 33.15) ===============
+// =============== 6. Games (31.0 to 37.6): a child playing the piano, then the games ===============
 {
-  const s = scene('cream', 26.35, 33.15, 0.3, 0.3);
+  const s = scene('cream', 31.0, 37.6, 0.35, 0.3);
   const T = window.TAPS;
   const eb = at(html('<div class="eyebrow abs" style="color:#E8761A">Games</div>'), { left: '96px', top: '70px' });
-  add(s, eb); fadeIn(eb, 26.5);
+  add(s, eb); fadeIn(eb, 33.1);
   const h = at(html('<div class="h abs" style="font-size:96px;width:1200px;color:#0E1E2F">No scores. No clocks.</div>'), { left: '96px', top: '112px' });
-  add(s, h); pop(h, 26.55);
+  add(s, h); pop(h, 33.15);
   const tb = at(tablet(1040), { left: '70px', top: '300px' });
-  const sc = screenOf([['games-0', 0], ['tree-1', 28.4]], 1040);
-  tb.appendChild(sc); add(s, tb); pop(tb, 26.6, 50, 0.7);
-  taps(sc, [{ t: 27.9, p: T.treeTile }]);
+  const sc = screenOf([['games-0', 0], ['tree-1', 36.4]], 1040);
+  tb.appendChild(sc); add(s, tb); pop(tb, 33.2, 50, 0.7);
+  taps(sc, [{ t: 36.0, p: T.treeTile }]);
   const tg = at(html('<div class="tag">Presents in their own colours</div>'), { left: '420px', top: '260px' });
-  add(s, tg); pop(tg, 29.3, 20, 0.5);
-  const cards = [['snap-0', 'Snap', 30.0], ['piano-0', 'Piano', 30.8], ['draw-0', 'Draw', 31.6]];
-  cards.forEach(([img, name, t], i) => {
+  add(s, tg); pop(tg, 36.8, 20, 0.5);
+  [['draw-0', 'Draw', 34.2], ['snap-0', 'Snap', 34.8], ['piano-0', 'Piano', 35.4]].forEach(([img, name, t], i) => {
     const wrap = at(html(`<div class="abs" style="left:1350px;top:${90 + i * 322}px;width:440px"><div class="screen" style="width:440px;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.28);border:6px solid #0a0e13"><img src="${SHOT(img)}" alt=""></div><div class="h" style="font-size:38px;margin-top:8px;color:#0E1E2F">${name}</div></div>`), {});
     add(s, wrap); pop(wrap, t, 60, 0.6); SFX.push([t, 'whoosh']);
   });
+  // the photograph, over all of that to begin with
+  const cover = at(html('<div class="abs" style="inset:0"></div>'), {});
+  add(s, cover);
+  photo(cover, 'piano-held.jpg', 31.0, 33.6, { origin: '70% 45%', from: 'scale(1.0)', to: 'scale(1.12)' });
+  veil(cover, 'linear-gradient(90deg, rgba(14,30,47,.75) 0%, rgba(14,30,47,.15) 70%)');
+  const cap = at(html('<div class="h abs" style="font-size:130px;color:#fff;width:900px">Games<br><span class="yellow">for everyone.</span></div>'), { left: '96px', top: '640px' });
+  cover.appendChild(cap); pop(cap, 31.3, 40, 0.6);
+  anim(cover, [{ opacity: 1 }, { opacity: 0 }], 33.1, 0.5, 'linear');
 }
 
-// =============== 7. School Mode (33.15 to 43.5) ===============
+// =============== 7. School Mode (37.6 to 45.3): the school guide on the tablet, then what it does ===============
 {
-  const s = scene('navy', 33.15, 43.5, 0.3, 0.3);
-  const eb = at(html('<div class="eyebrow yellow abs">For schools</div>'), { left: '96px', top: '90px' });
-  add(s, eb); fadeIn(eb, 33.3);
-  const h = at(html('<div class="h abs" style="font-size:112px">School Mode</div>'), { left: '96px', top: '140px' });
-  add(s, h); pop(h, 33.35);
+  const s = scene('navy', 37.6, 45.3, 0.35, 0.3);
+  const tb = at(tablet(940), { left: '900px', top: '250px' });
+  const sc = screenOf([['school-timetable', 0], ['school-targets', 41.0], ['school-pack', 41.7], ['home-school', 42.7]], 940);
+  tb.appendChild(sc); add(s, tb); pop(tb, 39.9, 50, 0.7);
+  const co = html(`<div class="callout" style="left:1.5%;top:19.5%;width:97%;height:11.5%"></div>`);
+  sc.appendChild(co); pop(co, 43.3, 0, 0.4);
+  const tg = at(html('<div class="tag">Now → Next → Words for this</div>'), { left: '1000px', top: '215px' });
+  add(s, tg); pop(tg, 43.5, 20, 0.5);
   const tick = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6" fill="none" stroke="#0E1E2F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  [['Timetable', 34.2], ['Lesson pages', 35.6], ['Targets', 36.9], ['School pack', 38.2]].forEach(([txt, t], i) => {
+  [['Timetable', 39.6], ['Lesson pages', 40.3], ['Targets', 41.0], ['School pack', 41.7]].forEach(([txt, t], i) => {
     const b = at(html(`<div class="bullet"><i>${tick}</i><span>${txt}</span></div>`), { left: '96px', top: `${340 + i * 120}px` });
     add(s, b); slideIn(b, t, -70, 0.55); SFX.push([t, 'tick']);
   });
   const note = at(html('<div class="sub abs yellow" style="font-size:44px;width:700px;font-weight:700">The child sees what is now, and what is next.</div>'), { left: '96px', top: '840px' });
-  add(s, note); pop(note, 40.4);
-  const tb = at(tablet(940), { left: '900px', top: '250px' });
-  const sc = screenOf([['school-timetable', 0], ['school-targets', 36.6], ['school-pack', 38.0], ['home-school', 40.2]], 940);
-  tb.appendChild(sc); add(s, tb); pop(tb, 33.5, 50, 0.7);
-  // The strip on the child's Home screen is circled.
-  const co = html(`<div class="callout" style="left:1.5%;top:19.5%;width:97%;height:11.5%"></div>`);
-  sc.appendChild(co); pop(co, 41.0, 0, 0.4);
-  const tg = at(html('<div class="tag">Now → Next → Words for this</div>'), { left: '1000px', top: '215px' });
-  add(s, tg); pop(tg, 41.2, 20, 0.5);
+  add(s, note); pop(note, 42.8);
+  // the photograph, with the title on it, then the title stays
+  const cover = at(html('<div class="abs" style="inset:0"></div>'), {});
+  add(s, cover);
+  photo(cover, 'school-mode.jpg', 37.6, 40.4, { origin: '50% 50%', from: 'scale(1.0)', to: 'scale(1.1)' });
+  veil(cover, 'linear-gradient(90deg, rgba(14,30,47,.9) 0%, rgba(14,30,47,.55) 55%, rgba(14,30,47,.2) 100%)');
+  anim(cover, [{ opacity: 1 }, { opacity: 0 }], 39.9, 0.5, 'linear');
+  const eb = at(html('<div class="eyebrow yellow abs">For schools</div>'), { left: '96px', top: '90px' });
+  add(s, eb); fadeIn(eb, 37.8);
+  const h = at(html('<div class="h abs" style="font-size:112px">School Mode</div>'), { left: '96px', top: '140px' });
+  add(s, h); pop(h, 37.85);
 }
 
-// =============== 8. Every device (43.5 to 51.1) ===============
+// =============== 8. Every device (45.3 to 51.9) ===============
 {
-  const s = scene('navy', 43.5, 51.1, 0.3, 0.3);
+  const s = scene('navy', 45.3, 51.9, 0.3, 0.3);
   const eb = at(html('<div class="eyebrow yellow abs">One app</div>'), { left: '96px', top: '90px' });
-  add(s, eb); fadeIn(eb, 43.6);
+  add(s, eb); fadeIn(eb, 45.4);
   const h = at(html('<div class="h abs" style="font-size:104px;width:820px">Every device in the home.</div>'), { left: '96px', top: '140px' });
-  add(s, h); pop(h, 43.65);
+  add(s, h); pop(h, 45.45);
   const p = at(html('<div class="sub abs" style="font-size:42px;width:760px;color:#cfdbe8">Linked over your home network. Nothing goes online.</div>'), { left: '96px', top: '400px' });
-  add(s, p); pop(p, 44.6);
-  // the links first, so the devices sit on top of them
+  add(s, p); pop(p, 46.2);
   const svg = html(`<svg class="abs link" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0"><path d="M900 660 C 940 590, 1380 640, 1420 540"/><path d="M900 660 C 980 590, 1200 570, 1265 640"/><path d="M900 660 C 1100 540, 1500 580, 1595 710"/><path d="M900 660 C 800 580, 460 560, 356 620"/></svg>`);
   add(s, svg);
-  svg.querySelectorAll('path').forEach((pth, i) => { anim(pth, [{ strokeDashoffset: '0px', opacity: 0 }, { strokeDashoffset: '-400px', opacity: 1 }], 45.6 + i * 0.25, 5, 'linear'); });
-  // Apple TV
+  // each link is drawn when its device arrives: TV, iPhone, Watch, laptop
+  [50.5, 48.4, 49.5, 46.3].forEach((t, i) => {
+    anim(svg.querySelectorAll('path')[i], [{ strokeDashoffset: '0px', opacity: 0, offset: 0 }, { opacity: 1, offset: 0.06 }, { strokeDashoffset: '-400px', opacity: 1, offset: 1 }], t, 5, 'linear');
+  });
   const tv = at(html('<div class="tv" style="width:720px"><div class="frame"><div class="screen"><img src="shots/tv-talk.png" alt=""></div></div><div class="stand"></div><div class="label">Apple TV<span class="beta">BETA</span></div></div>'), { left: '1060px', top: '44px' });
-  add(s, tv); pop(tv, 45.2, 40, 0.6);
-  // laptop
+  add(s, tv); pop(tv, 50.2, 40, 0.6);
   const lp = at(html('<div class="laptop" style="width:520px"><div class="lid"><div class="screen"><img src="shots/talk-2.png" alt=""></div></div><div class="base"></div><div class="label">Windows and Mac</div></div>'), { left: '96px', top: '620px' });
-  add(s, lp); pop(lp, 44.4, 40, 0.6);
-  // iPad
+  add(s, lp); pop(lp, 45.9, 40, 0.6);
   const ip = at(html('<div class="tablet" style="width:400px;left:700px;top:660px;border-radius:34px;padding:16px"><div class="screen" style="aspect-ratio:1024/768;border-radius:18px"><img src="shots/ipad-talk.png" alt=""></div></div>'), {});
   const ipl = at(html('<div class="label abs" style="left:700px;top:988px;width:400px">iPad<span class="beta">BETA</span></div>'), {});
-  add(s, ip); add(s, ipl); pop(ip, 44.8, 40, 0.6); pop(ipl, 44.8, 40, 0.6);
-  // iPhone
+  add(s, ip); add(s, ipl); pop(ip, 47.4, 40, 0.6); pop(ipl, 47.4, 40, 0.6);
   const ph = at(html('<div class="phone" style="left:1180px;top:640px;width:170px;border-radius:44px;padding:12px"><div class="screen" style="border-radius:34px"><img src="shots/phone-talk.png" alt=""></div></div>'), {});
   const phl = at(html('<div class="label abs" style="left:1135px;top:988px;width:260px">iPhone<span class="beta">BETA</span></div>'), {});
-  add(s, ph); add(s, phl); pop(ph, 45.0, 40, 0.6); pop(phl, 45.0, 40, 0.6);
-  // Apple Watch
+  add(s, ph); add(s, phl); pop(ph, 48.1, 40, 0.6); pop(phl, 48.1, 40, 0.6);
   const wt = at(html('<div class="watch" style="left:1520px;top:720px;width:190px;border-radius:56px;padding:12px"><div class="screen" style="border-radius:44px"><img src="shots/watch-0.png" alt=""></div></div>'), {});
   const wtl = at(html('<div class="label abs" style="left:1440px;top:988px;width:350px">Apple Watch<span class="beta">BETA</span></div>'), {});
-  add(s, wt); add(s, wtl); pop(wt, 45.3, 40, 0.6); pop(wtl, 45.3, 40, 0.6);
-  SFX.push([44.4, 'whoosh'], [44.8, 'whoosh'], [45.2, 'whoosh'], [45.6, 'ding']);
+  add(s, wt); add(s, wtl); pop(wt, 49.2, 40, 0.6); pop(wtl, 49.2, 40, 0.6);
+  SFX.push([45.9, 'whoosh'], [47.4, 'whoosh'], [48.1, 'whoosh'], [49.2, 'whoosh'], [50.2, 'whoosh'], [50.6, 'ding']);
 }
 
-// =============== 9. The promises, and the end (51.1 to 60) ===============
+// =============== 9. The promises, and the end (51.9 to 60): the tablet in the grass ===============
 {
-  const s = scene('navy', 51.1, 60.0, 0.3, 0);
+  const s = scene('navy', 51.9, 60.0, 0.35, 0);
+  const group = at(html('<div class="abs" style="inset:0"></div>'), {});
+  add(s, group);
+  anim(group, [{ opacity: 1 }, { opacity: 0 }], 56.4, 0.4, 'linear');
+  const frame = at(html('<div class="abs" style="overflow:hidden;border-radius:30px;box-shadow:0 40px 80px rgba(0,0,0,.45)"></div>'), { left: '1190px', top: '250px', width: '650px', height: '500px' });
+  const pic = at(html('<img class="abs" src="assets/piano-garden.jpg" alt="">'), { left: 0, top: 0, width: '100%', height: '100%', objectFit: 'cover', transformOrigin: '50% 55%' });
+  frame.appendChild(pic); group.appendChild(frame);
+  drift(pic, 51.9, 56.8, 'scale(1.0)', 'scale(1.14)');
+  pop(frame, 52.2, 50, 0.7);
   const eb = at(html('<div class="eyebrow yellow abs">What you can count on</div>'), { left: '96px', top: '170px' });
-  add(s, eb); fadeIn(eb, 51.2); anim(eb, [{ opacity: 1 }, { opacity: 0 }], 56.2, 0.4, 'linear');
-  [['Free.', 51.7], ['Works without wifi.', 52.5], ['No accounts. No cloud.', 53.4], ['Buttons never move.', 54.3]].forEach(([txt, t], i) => {
-    const el = at(html(`<div class="promise">${txt}</div>`), { left: '96px', top: `${250 + i * 150}px` });
-    add(s, el); slideIn(el, t, -60, 0.5); SFX.push([t, 'tick']);
-    anim(el, [{ opacity: 1 }, { opacity: 0 }], 56.2, 0.4, 'linear');
+  group.appendChild(eb); fadeIn(eb, 52.0);
+  [['Works without wifi.', 52.2], ['No accounts. No cloud.', 53.2], ['Buttons never move.', 54.4], ['Free.', 56.0]].forEach(([txt, t], i) => {
+    const el = at(html(`<div class="promise" style="font-size:76px">${txt}</div>`), { left: '96px', top: `${250 + i * 150}px` });
+    group.appendChild(el); slideIn(el, t, -60, 0.5); SFX.push([t, 'tick']);
   });
-  // the end card
+  // the end card, over the same photograph
   const end = at(html('<div class="abs" style="inset:0"></div>'), {});
-  add(s, end); fadeIn(end, 56.3, 0.5);
+  add(s, end); fadeIn(end, 56.6, 0.5);
+  photo(end, 'piano-garden.jpg', 56.6, 60.4, { origin: '50% 55%', from: 'scale(1.05)', to: 'scale(1.0)' });
+  veil(end, 'radial-gradient(ellipse at 50% 50%, rgba(14,30,47,.9) 0%, rgba(14,30,47,.78) 60%, rgba(14,30,47,.55) 100%)');
   const lg = at(html(`<div class="abs" style="left:0;width:1920px;text-align:center;top:150px">${logoSvg(170)}</div>`), {});
   const t1 = at(html('<div class="h abs" style="left:0;width:1920px;text-align:center;top:360px;font-size:150px">Rugged Speech</div>'), {});
   const t2 = at(html('<div class="h abs yellow" style="left:0;width:1920px;text-align:center;top:560px;font-size:110px">ruggedspeech.dev</div>'), {});
   const t3 = at(html('<div class="sub abs" style="left:0;width:1920px;text-align:center;top:740px;font-size:50px;font-weight:700">Free for every family and school.</div>'), {});
-  const t4 = at(html('<div class="src abs" style="left:0;width:1920px;text-align:center;top:930px">iPhone, iPad, Apple Watch and Apple TV apps in beta · Windows and Mac available now</div>'), {});
+  const t4 = at(html('<div class="src abs" style="left:0;width:1920px;text-align:center;top:930px;color:#fff;font-size:24px">iPhone, iPad, Apple Watch and Apple TV apps in beta · Windows and Mac available now</div>'), {});
   [lg, t1, t2, t3, t4].forEach((n) => end.appendChild(n));
-  pop(lg, 56.4); pop(t1, 56.6); pop(t2, 57.0); pop(t3, 57.5); fadeIn(t4, 58.2);
-  SFX.push([56.5, 'ding']);
+  pop(lg, 56.7); pop(t1, 56.9); pop(t2, 57.3); pop(t3, 57.8); fadeIn(t4, 58.4);
+  SFX.push([56.7, 'ding']);
 }
 </script>
 </body>

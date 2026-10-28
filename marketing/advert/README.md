@@ -2,8 +2,8 @@
 
 `advert.html` is the whole film: a timeline of animations that can be set to any moment (`seek(t)`), so each frame is
 exact. The pictures in it are the real app (taken by `tests/e2e/advert-shots.spec.ts`), a real Apple TV and Apple Watch
-screenshot from the simulators, and the photo from the website. The voice is the Mac's own `say`, the music and tap
-sounds are made in `audio/mix.py`. Nothing here needs anything installed beyond what the project already uses.
+screenshot from the simulators, and the photo from the website. The voices are Piper, a small neural text to speech that runs on the Mac with no internet once it is set up: Cori, a calm British woman, narrates, and Poppy is the voice the child's device speaks in. The music and tap
+sounds are made in `audio/mix.py`. Photographs are the real tablet in a garden, on a kitchen table and on a sofa at night (`assets/`, from the website).
 
 The figures on screen, and where they come from (check them again before using the film after a year):
 
@@ -18,9 +18,14 @@ To make it again (from the project folder):
 npm run pack
 ADVERT=1 npx playwright test tests/e2e/advert-shots.spec.ts      # the app pictures, into marketing/advert/shots
 # add shots/tv-talk.png and shots/watch-0.png from the Apple TV and Apple Watch simulators
-cd marketing/advert/audio && bash voice.sh && cd ..          # the voice, one file for each line in lines.txt
+cd marketing/advert
+bash audio/setup-voice.sh                                    # once: Piper and two voices into .voice (about 200 MB, from huggingface.co/rhasspy/piper-voices)
+.voice/bin/python3 audio/voice.py                            # one file for each line in audio/lines.txt
 node render.mjs preview 3 21 41                              # a few pictures to look at, in preview/
-node render.mjs                                              # all 1800 frames (30 a second), in frames/
+node render.mjs                                              # all 1800 frames (30 a second), and where each voice line starts (audio/cues.json)
 python3 audio/mix.py                                         # voice, music and tap sounds into audio/mix.wav
 swift encode.swift frames audio/mix.wav out/advert.mp4       # H.264 and AAC, with the Mac's own encoder
 ```
+
+The lines are in `audio/lines.txt` (`id|narrator or app|words`), and `cue('n01', 0.3)` in `advert.html` says when each one starts.
+To change a voice, edit `VOICES` in `audio/voice.py`: any other voice in the same collection will do.

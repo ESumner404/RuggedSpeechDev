@@ -1,9 +1,12 @@
-01|One point nine million children and young people in the UK find talking hard.
-02|Over seven hundred thousand are autistic. Thousands who could use a communication aid go without.
-03|Meet Rugged Speech. Free, and built to be dropped.
-04|Press a word, and hear it. Build a sentence, one tap at a time.
-05|Say how you feel, and how much. Point to where it hurts.
-06|Games with no scores and no clocks. Draw, snap, piano, and a tree to decorate.
-07|School Mode gives staff a timetable, lesson pages, targets, and a school pack for every device. The child sees what is now, and what is next.
-08|One app on Windows, Mac, iPad, iPhone, Apple Watch and Apple TV, linked on your home network.
-09|No wifi. No accounts. Buttons never move. Free. Rugged Speech dot dev.
+n01|narrator|In the UK, one point nine million children and young people find talking hard.
+n02|narrator|More than seven hundred thousand are autistic. Thousands who could use a communication aid are still waiting.
+n03|narrator|This is Rugged Speech. A free communication app, built to be dropped.
+n04|narrator|Press a word. Build a sentence, one tap at a time.
+a01|app|I like juice.
+n05|narrator|Say how you feel. Show where it hurts.
+a02|app|I'm worried. A lot.
+a03|app|My tummy hurts a lot.
+n06|narrator|Games with no scores, and no clocks. Draw, snap, play the piano, even decorate a tree.
+n07|narrator|School Mode gives staff a timetable, lessons and targets. The child sees what is now, and what is next.
+n08|narrator|One app for Windows, Mac, iPad, iPhone, Apple Watch and Apple TV.
+n09|narrator|No Wi-Fi. No accounts. Buttons that never move. Free, at ruggedspeech dot dev.

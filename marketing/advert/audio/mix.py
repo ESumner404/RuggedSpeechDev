@@ -7,24 +7,26 @@ N = SR * SECONDS
 here = os.path.dirname(os.path.abspath(__file__))
 random.seed(7)
 
-# ---- voice-over, placed at its scene
-VO = [('01', 0.40), ('02', 6.00), ('03', 12.95), ('04', 16.90), ('05', 22.25), ('06', 26.60), ('07', 33.40), ('08', 43.75), ('09', 51.35)]
+# ---- voice-over: the narrator and the app's own voice, each line at the second advert.html says (cues.json)
+CUES = json.load(open(os.path.join(here, 'cues.json')))
+GAIN = {'n': 0.95, 'a': 0.85}
 
 def read_wav(path):
     with wave.open(path, 'rb') as w:
         raw = w.readframes(w.getnframes())
         data = struct.unpack('<%dh' % (len(raw) // 2), raw)
     peak = max(abs(x) for x in data) or 1
-    return [x / peak * 0.9 for x in data]
+    return [x / peak for x in data]
 
 voice = [0.0] * N
 vo_active = [0.0] * N
-for name, start in VO:
-    clip = read_wav(os.path.join(here, f'v{name}.wav'))
+for name, start in CUES.items():
+    clip = read_wav(os.path.join(here, f'{name}.wav'))
+    g = GAIN[name[0]]
     s0 = int(start * SR)
     for i, v in enumerate(clip):
         if s0 + i < N:
-            voice[s0 + i] += v
+            voice[s0 + i] += v * g
     for i in range(max(0, s0 - 2000), min(N, s0 + len(clip) + 6000)):
         vo_active[i] = 1.0
 
@@ -75,12 +77,12 @@ BPM = 100
 BEAT = 60.0 / BPM
 BAR = BEAT * 4
 CHORDS = {'Am': ([57, 60, 64], 45), 'F': ([53, 57, 60], 41), 'C': ([60, 64, 67], 48), 'G': ([55, 59, 62], 43)}
-section_calm = ['Am', 'F', 'Am', 'F']          # 0 to 12.7: a little unsettled
-section_up = ['C', 'G', 'Am', 'F']               # 12.7 on: lifted
+section_calm = ['Am', 'F', 'Am', 'F']          # 0 to 11.8: a little unsettled
+section_up = ['C', 'G', 'Am', 'F']               # 11.8 on: lifted
 t = 0.0
 bar = 0
 while t < SECONDS:
-    calm = t < 12.7
+    calm = t < 11.8
     name = (section_calm if calm else section_up)[(bar // 2) % 4]
     tones, root = CHORDS[name]
     if bar % 2 == 0:
@@ -142,8 +144,8 @@ duck = smooth(vo_active, 2200)
 mix = []
 for i in range(N):
     sec = i / SR
-    m_gain = 0.95 - 0.55 * duck[i]
-    if sec > 56.0: m_gain = max(m_gain, 0.75)
+    m_gain = 0.8 - 0.5 * duck[i]
+    if sec > 56.5: m_gain = max(m_gain, 0.75)
     fade = 1.0 if sec < 59.0 else max(0.0, (60.0 - sec) / 1.0)
     mix.append((voice[i] * 1.0 + music[i] * m_gain + sfx[i]) * fade)
 peak = max(abs(x) for x in mix) or 1
