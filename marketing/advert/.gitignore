@@ -1,0 +1,8 @@
+frames/
+preview/
+out/
+shots/
+audio/*.aiff
+audio/*.wav
+audio/sfx.json
+fonts/fonts.css
