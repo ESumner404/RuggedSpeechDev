@@ -100,7 +100,7 @@ export interface MyWordsBridge {
     app: string;
   };
   /** Which shell the page is running in. Absent on the desktop app. */
-  platform?: 'ios';
+  platform?: 'ios' | 'android';
   capabilities?: PlatformCapabilities;
   /** Prints the page. Absent where the page can simply call window.print(). */
   print?: () => Promise<void>;

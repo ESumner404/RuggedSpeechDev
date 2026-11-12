@@ -8,7 +8,7 @@ Rugged Speech is a communication companion for children and young people whose s
 
 - **Windows 10 and 11** (64-bit), as a per-user installer that needs no administrator password.
 - **macOS**, as a disk image for Apple silicon and one for Intel Macs.
-- **iPhone and iPad**, as an app built from the same page (run on the simulator, not yet on a device). **Apple Watch** and **Apple TV**, as small apps that work alone and link to the iPhone or iPad if an adult turns that on. Android and Amazon Fire OS are next. See [platforms](platforms.md).
+- **iPhone and iPad**, as an app built from the same page (run on the simulator, not yet on a device). **Apple Watch** and **Apple TV**, as small apps that work alone and link to the iPhone or iPad if an adult turns that on. An **Android** app is built from the same page (run on the Android emulator, not yet on a device); it has no link to a watch or television, no Music or movies and no school pack hand-over yet. Amazon Fire OS should run the same app and has not been tried. See [platforms](platforms.md).
 - The same app and the same features go out for Windows and Mac at every release.
 
 ## Principles that shape every feature

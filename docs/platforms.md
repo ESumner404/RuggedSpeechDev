@@ -28,12 +28,46 @@ What every shell must keep to (see [the principles](../PRINCIPLES.md)):
 | Windows 10 and 11 | Released | Not yet signed or tested on real hardware |
 | macOS | Released | Not yet signed or notarised |
 | **iPhone and iPad** | **Beta on TestFlight (build 202610280741); run on the simulator, being tried on real devices** | See [iPhone and iPad](#iphone-and-ipad) |
-| Android | Next | Add the Capacitor Android shell, give it the same four bridge groups, and test voices and storage |
-| Amazon Fire OS | After Android | Fire tablets run Android, so the same shell; no Google services may be needed. Test on a Fire tablet |
+| Android | **Built; run on the Android emulator (tablet and phone shapes), not yet on a real device** | See [Android](#android). Files, printing, the device's accessibility settings and speech work; linking, Music, movies, school packs and opening other apps do not exist there yet |
+| Amazon Fire OS | Not tried | Fire tablets run Android, so the same app should install there (it uses no Google services). Test on a Fire tablet, including its voices |
 | Apple Watch | Beta, inside the iPhone and iPad build (watchOS 10 or later) | Sound and linking to be checked on a real watch |
 | Apple TV | Beta on TestFlight (build 202610280744; tvOS 17 or later) | Games with the remote, and linking to the iPad, to be checked on a real Apple TV |
 
-### Apple Watch and Apple TV
+### Android
+
+The same page inside an Android app (Capacitor 8, `android/`), written to work on tablets and phones. The Java plugin is `android/app/src/main/java/dev/ruggedspeech/app/RuggedNativePlugin.java`, and it mirrors the iPhone and iPad one for the parts Android has.
+
+### Build and run
+
+You need the JDK (21), and the Android SDK with platform 36 and its build tools (Android Studio brings both; on a Mac without it, `brew install openjdk@21 android-commandlinetools`, then `sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"`). Point `ANDROID_HOME` at the SDK and put `android/local.properties` (`sdk.dir=...`, not kept in git) beside it.
+
+```bash
+npm install
+npm run android:debug     # builds the page, copies it in, and makes android/app/build/outputs/apk/debug/app-debug.apk
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+`npm run android:release` makes an unsigned release APK and an Android App Bundle. They have to be signed with your own key before they can be installed or put on Google Play, and that key must be kept: Play will not accept an update signed with a different one. The application id is `dev.ruggedspeech.app`; it cannot change after the first upload to Play. (It is not the iPhone and iPad bundle id, which has no dot and so is not valid on Android.)
+
+### What the app does differently
+
+- Always full screen, and the screen stays on while the app is open. There is no Fullscreen switch and no "Start when the computer starts".
+- **Save** (backups, usage files, shared pages) opens Android's own "save to" screen, where the adult picks the folder. **Open** shows its "open from" screen. A file is read as a single piece, so the app refuses anything over 150 MB; a backup with a very large number of photographs may be too big.
+- **Print** uses the system print screen, which also saves a PDF.
+- **Speech.** Android's web view has no `speechSynthesis` of its own, so the app gives the page one (`src/renderer/platform/androidSpeech.ts`) that speaks through the device's text-to-speech engine. Only voices already installed on the device are offered. If an engine such as Google's has voices still to download, an adult has to download them first (Settings, then System, then Languages, then Text-to-speech), because the app never uses the internet.
+- The device's accessibility settings the page follows: Remove animations, High contrast text, Bold text, font size, TalkBack, Switch Access, and screen pinning (the nearest to Apple's Guided Access).
+- **Nothing is sent anywhere.** The app has no internet permission, is not copied to a cloud backup or to a new phone, and the page cannot be inspected from outside.
+- The camera and microphone are asked for only when you take a photo or record a voice.
+
+### Not there yet
+
+The link to a watch or a television, the Music library, movies kept on the device, handing a school pack to nearby devices, and opening other apps from a button. The page hides each of these on Android (`capabilities` in `nativeBridge.ts`). Android TV is not supported.
+
+### Checked, and not checked
+
+Run on the Android 15 emulator (a tablet, then phone-shaped, and rotated): first-run, voices found and a voice speaking to its end, save and open (and a wrong file type refused), the camera and microphone permissions declared, no internet permission in the built app. **Not yet checked on a real device or a Fire tablet:** how the voices sound, sound while the device is locked or on silent, camera, microphone, print, haptics, TalkBack, Switch Access, and how a large backup behaves.
+
+## Apple Watch and Apple TV
 
 Neither has a web view, so the page cannot run there. They are small native apps (SwiftUI) that share the same words with the iPhone or iPad app, not copies of the whole app.
 

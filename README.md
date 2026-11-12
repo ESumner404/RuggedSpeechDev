@@ -34,7 +34,7 @@ To check a download: `shasum -a 256 Rugged-Speech-0.0.1-mac-arm64.dmg`, and comp
 
 ### iPhone and iPad
 
-An iPhone and iPad app is built from the same page, and is **not released yet**: it has been built but not yet run on a device. Android and Amazon Fire OS come next. See [docs/platforms.md](docs/platforms.md) for how to build it and what is still to do.
+An iPhone and iPad app is built from the same page, and is **not released yet**: it has been built but not yet run on a device. An Android app is built the same way and has been run on the Android emulator, not on a real device; Amazon Fire OS has not been tried. See [docs/platforms.md](docs/platforms.md) for how to build it and what is still to do.
 
 ## Where to start
 

@@ -1,16 +1,22 @@
-// The phone and tablet shells (iOS now; Android and Fire OS next) run this same
-// page inside a native app. The page only ever talks to `window.myWords`, the
+// The phone and tablet shells (iOS and Android; Fire OS runs the Android one) run
+// this same page inside a native app. The page only ever talks to `window.myWords`, the
 // same narrow bridge the desktop app's preload script provides, so the shell
 // has to provide it too. This file builds it from a small native plugin that
-// shows the share sheet, the document picker and the print sheet, reports the
+// shows the share sheet or save screen, the document picker and the print sheet, reports the
 // app's version, tells the page which of the device's accessibility settings
 // are on, and gives a short buzz. Nothing else crosses over.
 
 import { isAppLink } from '../../shared/appLink';
+import { installAndroidSpeech, type SpeechShell } from './androidSpeech';
 
 type Bridge = Window['myWords'];
 
-/** What the native plugin offers. Matches `RuggedNativePlugin.swift`. */
+export type NativePlatform = 'ios' | 'android';
+
+/**
+ * What the native plugin offers. Matches `RuggedNativePlugin.swift`. The Android plugin
+ * (`RuggedNativePlugin.java`) has the first six; the rest are iOS only and the page hides them there.
+ */
 export interface NativeShell {
   info: () => Promise<{ version: string }>;
   saveFile: (options: { data: string; name: string }) => Promise<{ ok: boolean }>;
@@ -47,16 +53,19 @@ function today(): string {
 }
 
 /** Builds the page's bridge from the native plugin. Plain and synchronous so it can be tested without a phone. */
-export function buildNativeBridge(shell: NativeShell, platform: 'ios', version: string): Bridge {
+export function buildNativeBridge(shell: NativeShell, platform: NativePlatform, version: string): Bridge {
   const saved = (ok: boolean): { ok: true } | { ok: false } => (ok ? { ok: true } : { ok: false });
   const opened = (result: { ok: boolean; data?: string }): { ok: true; data: string } | { ok: false } =>
     result.ok && typeof result.data === 'string' ? { ok: true, data: result.data } : { ok: false };
 
-  return {
+  // The link to a watch or a television, the Music library, movies, school packs and opening other
+  // apps are iPhone and iPad features for now. Android says so, and the page hides them.
+  const apple = platform === 'ios';
+  const bridge: Bridge = {
     versions: { app: version },
     platform,
     // A phone or tablet app is always full screen, and starts only when it is opened.
-    capabilities: { fullscreen: false, startup: false, deviceAccessibility: true, haptics: true, link: true, music: true, movies: true, school: true, apps: true },
+    capabilities: { fullscreen: false, startup: false, deviceAccessibility: true, haptics: true, link: apple, music: apple, movies: apple, school: apple, apps: apple },
     parentMode: {
       setFullscreen: async () => undefined,
       isFullscreen: async () => true,
@@ -152,6 +161,14 @@ export function buildNativeBridge(shell: NativeShell, platform: 'ios', version: 
       },
     },
   };
+  if (!apple) {
+    delete bridge.link;
+    delete bridge.music;
+    delete bridge.movies;
+    delete bridge.school;
+    delete bridge.apps;
+  }
+  return bridge;
 }
 
 interface CapacitorGlobal {
@@ -160,10 +177,11 @@ interface CapacitorGlobal {
 }
 
 /** Whether the page is running inside a Capacitor shell, and which one. Undefined on the desktop and in a browser. */
-export function nativePlatform(): 'ios' | undefined {
+export function nativePlatform(): NativePlatform | undefined {
   const capacitor = (window as unknown as { Capacitor?: CapacitorGlobal }).Capacitor;
   if (!capacitor?.isNativePlatform?.()) return undefined;
-  return capacitor.getPlatform?.() === 'ios' ? 'ios' : undefined;
+  const platform = capacitor.getPlatform?.();
+  return platform === 'ios' || platform === 'android' ? platform : undefined;
 }
 
 /**
@@ -183,5 +201,7 @@ export async function installNativeBridge(): Promise<void> {
     // The version is only a label; the page works without it.
   }
   window.myWords = buildNativeBridge(shell, platform, version);
+  // The Android web view cannot speak by itself, so the page is given a voice from the device's own engine.
+  if (platform === 'android') installAndroidSpeech(shell as unknown as SpeechShell);
   document.documentElement.dataset['platform'] = platform;
 }

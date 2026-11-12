@@ -149,6 +149,31 @@ describe('the phone and tablet bridge', () => {
     expect(await bridge.school!.inbox()).toEqual({ messages: ['{}'], peers: 2 });
   });
 
+  it('on Android keeps files, printing, accessibility and the buzz, and hides what only the iPhone and iPad have', async () => {
+    const shell = fakeShell();
+    const bridge = buildNativeBridge(shell, 'android', '1.0');
+    expect(bridge.platform).toBe('android');
+    expect(bridge.capabilities).toEqual({
+      fullscreen: false,
+      startup: false,
+      deviceAccessibility: true,
+      haptics: true,
+      link: false,
+      music: false,
+      movies: false,
+      school: false,
+      apps: false,
+    });
+    expect(bridge.link).toBeUndefined();
+    expect(bridge.music).toBeUndefined();
+    expect(bridge.movies).toBeUndefined();
+    expect(bridge.school).toBeUndefined();
+    expect(bridge.apps).toBeUndefined();
+    expect(await bridge.backup.restore()).toEqual({ ok: true, data: 'hello' });
+    expect(await bridge.files.save('x', { suggestedName: 'a.csv', filterName: 'Spreadsheet', extensions: ['csv'] })).toEqual({ ok: true });
+    expect((await bridge.deviceAccessibility!()).textScale).toBe(1.25);
+  });
+
   it('has no start-up setting and stays full screen', async () => {
     const bridge = buildNativeBridge(fakeShell(), 'ios', '1.0');
     expect(await bridge.startup.getOpenAtLogin()).toBe(false);
@@ -173,6 +198,13 @@ describe('knowing which shell the page is in', () => {
   it('is ios inside the iPhone and iPad app', () => {
     (window as unknown as { Capacitor: unknown }).Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios' };
     expect(nativePlatform()).toBe('ios');
+  });
+
+  it('is android inside the Android app, and nothing for any other shell', () => {
+    (window as unknown as { Capacitor: unknown }).Capacitor = { isNativePlatform: () => true, getPlatform: () => 'android' };
+    expect(nativePlatform()).toBe('android');
+    (window as unknown as { Capacitor: unknown }).Capacitor = { isNativePlatform: () => true, getPlatform: () => 'electron' };
+    expect(nativePlatform()).toBeUndefined();
   });
 
   it('leaves the desktop bridge alone when one is already there', async () => {
