@@ -158,6 +158,8 @@ Questions Apple asks on the first upload:
 
 ### Adding the app to the App Store
 
+The listing text, answers, screenshots and reviewer notes are all in [app-store.md](app-store.md), with the short list of steps only the account holder can do. If an upload or an export says **PLA Update available**, Apple has a new Program License Agreement waiting: the account holder has to accept it at developer.apple.com (Agreements) and in App Store Connect before Xcode can sign or upload anything.
+
 The answers are simple, because nothing is collected: **Data Not Collected**, no tracking, no accounts. The camera and microphone descriptions the review asks for are already in `ios/App/App/Info.plist`, and the privacy manifest is `ios/App/App/PrivacyInfo.xcprivacy`. The bundle identifier is `ruggedspeechaac`; change it in Xcode (and in `capacitor.config.ts`) before the first upload, because it cannot change afterwards.
 
 ## Apple Watch and Apple TV

@@ -8,6 +8,9 @@
 #
 #   APPLE_TEAM_ID=ABCDE12345 npm run ios:testflight          the iPhone and iPad app, with the Apple Watch app inside
 #   APPLE_TEAM_ID=ABCDE12345 npm run tvos:testflight         the Apple TV app
+#
+# EXPORT_DESTINATION=export makes the signed .ipa in ios/build/export-<target> instead of uploading it, which
+# checks that the app archives and signs for the App Store without sending anything to Apple.
 set -euo pipefail
 
 TARGET="${1:-ios}"
@@ -49,7 +52,7 @@ cat > "$OPTIONS" <<PLIST
 <plist version="1.0">
 <dict>
   <key>method</key><string>app-store-connect</string>
-  <key>destination</key><string>upload</string>
+  <key>destination</key><string>${EXPORT_DESTINATION:-upload}</string>
   <key>teamID</key><string>$APPLE_TEAM_ID</string>
   <key>signingStyle</key><string>automatic</string>
   <key>uploadSymbols</key><true/>
@@ -57,9 +60,17 @@ cat > "$OPTIONS" <<PLIST
 </plist>
 PLIST
 
+EXPORT_PATH="ios/build/export-$TARGET"
+rm -rf "$EXPORT_PATH"
 xcodebuild -exportArchive \
   -archivePath "$ARCHIVE" \
   -exportOptionsPlist "$OPTIONS" \
+  -exportPath "$EXPORT_PATH" \
   -allowProvisioningUpdates
+
+if [ "${EXPORT_DESTINATION:-upload}" = "export" ]; then
+  echo "Made the signed $TARGET build $BUILD_NUMBER in $EXPORT_PATH. Nothing was uploaded."
+  exit 0
+fi
 
 echo "Uploaded the $TARGET build $BUILD_NUMBER. It shows in TestFlight after App Store Connect has processed it."

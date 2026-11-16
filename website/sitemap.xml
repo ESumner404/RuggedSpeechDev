@@ -11,4 +11,16 @@
     <image:image><image:loc>https://www.ruggedspeech.dev/screens/body-pointing.png</image:loc><image:title>My body, pointing to where it hurts</image:title></image:image>
     <image:image><image:loc>https://www.ruggedspeech.dev/screens/school-today.png</image:loc><image:title>School Mode, the Today page</image:title></image:image>
   </url>
+  <url>
+    <loc>https://www.ruggedspeech.dev/privacy</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.ruggedspeech.dev/support</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

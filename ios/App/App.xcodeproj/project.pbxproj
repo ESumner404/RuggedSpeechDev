@@ -41,7 +41,9 @@
 		81138B00431411BE1EF97D97 /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 68ED4E8FE0185474B6E8E85B /* capacitor.config.json */; };
 		82CC858946A4DD0E610E5121 /* SchoolLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5A569782FBA263894E0BEA /* SchoolLink.swift */; };
 		83A3212E3B3AD97B444D83B0 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F03156A005B8D5FB142B0035 /* RootView.swift */; };
+		86B19DCDC6EF0C92A03139AE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DEAE06591AD45F0B7E6A2EF4 /* PrivacyInfo.xcprivacy */; };
 		8EDB8EBD884F018026E55497 /* PhoneLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC5BD6EA66DFD5807E09B6E1 /* PhoneLink.swift */; };
+		90C39DDB40A28168AB95BF2B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A142A3EF7115E56D0607B26D /* PrivacyInfo.xcprivacy */; };
 		93215BD4FBEAFA498541BA87 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DD1BE806AA055FC55BEC1EF /* Speaker.swift */; };
 		93AF4DCA86CB972AF0E661BB /* RuggedViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A3D357482A33BD0752F017 /* RuggedViewController.swift */; };
 		9E54AAD49E83D5816503A190 /* TVContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BB2773832555232C75F9F50 /* TVContent.swift */; };
@@ -127,6 +129,7 @@
 		8A472A1CFB488F926C0D5DEC /* MyDayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayView.swift; sourceTree = "<group>"; };
 		9420949282AB92AA28A975D3 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		9E3E0585172AC0E29E475454 /* MovieLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieLibrary.swift; sourceTree = "<group>"; };
+		A142A3EF7115E56D0607B26D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A33C3818573C48EE3123579D /* FavouritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavouritesView.swift; sourceTree = "<group>"; };
 		A348982BCE2FD882CD176B83 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA5A569782FBA263894E0BEA /* SchoolLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchoolLink.swift; sourceTree = "<group>"; };
@@ -138,6 +141,7 @@
 		CA96A26BA16DA21949B12B73 /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
 		D65879761B3E0FB60EDF1A2D /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
 		D6BA644CB0FB40451E00C0B3 /* IPadLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPadLink.swift; sourceTree = "<group>"; };
+		DEAE06591AD45F0B7E6A2EF4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		EA6E2232872DC3AB28188AD9 /* GameHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameHub.swift; sourceTree = "<group>"; };
 		EC5BD6EA66DFD5807E09B6E1 /* PhoneLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneLink.swift; sourceTree = "<group>"; };
 		ED2016878D44EAA9692D059F /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -203,6 +207,7 @@
 				5071B07446383C163124C636 /* OnPhoneView.swift */,
 				EC5BD6EA66DFD5807E09B6E1 /* PhoneLink.swift */,
 				C7A3C29165F901B0885CF9EE /* PressButton.swift */,
+				DEAE06591AD45F0B7E6A2EF4 /* PrivacyInfo.xcprivacy */,
 				130CB5C5D6306CD4797EFB5A /* RootView.swift */,
 				053D8104D4D23A62373CD05E /* RuggedSpeechWatchApp.swift */,
 				1ABEFBEC61F4D2C38E025080 /* SettingsView.swift */,
@@ -262,6 +267,7 @@
 				D6BA644CB0FB40451E00C0B3 /* IPadLink.swift */,
 				2B78992D825F92552EF69B09 /* LinkView.swift */,
 				8A472A1CFB488F926C0D5DEC /* MyDayView.swift */,
+				A142A3EF7115E56D0607B26D /* PrivacyInfo.xcprivacy */,
 				F03156A005B8D5FB142B0035 /* RootView.swift */,
 				86AC3A845CA43A906419F93A /* RuggedSpeechTVApp.swift */,
 				3F81927A013CDB49DBF3B7C3 /* SettingsView.swift */,
@@ -419,6 +425,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				17E3DE56EA9CACDA501A00E0 /* Assets.xcassets in Resources */,
+				86B19DCDC6EF0C92A03139AE /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -427,6 +434,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F92779BB8232E0C901958308 /* Assets.xcassets in Resources */,
+				90C39DDB40A28168AB95BF2B /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
