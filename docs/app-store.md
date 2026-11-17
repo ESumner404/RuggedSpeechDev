@@ -150,10 +150,11 @@ Made from the simulators, with the app set up for a child called Lucy and the se
 | --- | --- | --- |
 | iPad 13-inch (the one Apple requires for iPad) | 2064 × 2752 | `ipad/` (Home, Talk, Feelings, Games, Keyboard) |
 | iPhone 6.9-inch (the one Apple requires for iPhone) | 1320 × 2868 | `iphone/` (Home, Talk, Feelings, Games) |
+| iPhone 6.3-inch (App Store Connect may ask for this slot instead; it takes 1206 × 2622 or 1179 × 2556) | 1206 × 2622 | `iphone-6.3/` (the same four screens, from the iPhone 18 Pro simulator) |
 | Apple Watch (Ultra 3 size) | 422 × 514 | `watch/` (one) |
 | Apple TV | 1920 × 1080 | `appletv/` (one) |
 
-Apple scales these down for smaller devices, so no other iPad or iPhone sizes are needed. Short screenshot captions are optional; if you want them, these fit: *Build a sentence, one tap at a time* (Talk), *Say how you feel* (Feelings), *Play with no scores and no clocks* (Games), *Type it* (Keyboard).
+Apple scales these down for smaller devices, so no other iPad sizes are needed. For iPhone, use whichever slot App Store Connect shows: the 6.9-inch set, or the 6.3-inch set if it asks for 6.1 or 6.3-inch displays. Short screenshot captions are optional; if you want them, these fit: *Build a sentence, one tap at a time* (Talk), *Say how you feel* (Feelings), *Play with no scores and no clocks* (Games), *Type it* (Keyboard).
 
 My body is deliberately not in the screenshots: the figure and its words are for safeguarding and are better met inside the app than on a store page. The Apple TV and Apple Watch have one screen each because the tools used could not move around the television app.
 
