@@ -38,6 +38,7 @@ Only the account holder can do the steps in [What only you can do](#what-only-yo
 | Support URL | https://www.ruggedspeech.dev/support |
 | Marketing URL | https://www.ruggedspeech.dev |
 | Privacy Policy URL | https://www.ruggedspeech.dev/privacy |
+| Privacy Policy URL, if the Apple TV version asks for its own | https://www.ruggedspeech.dev/privacy-apple-tv (`website/privacy-apple-tv.html`) |
 
 ## Version 1.0
 
