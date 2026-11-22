@@ -1,0 +1,12 @@
+frames/
+preview/
+out/
+shots/
+audio/*.aiff
+audio/*.wav
+audio/sfx.json
+fonts/fonts.css
+.voice/
+audio/cues.json
+audio/durations.json
+audio/spoken.txt
