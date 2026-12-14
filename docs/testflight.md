@@ -5,7 +5,7 @@ reviewed by a speech and language therapist and has not been tested with childre
 
 ## Test Information
 
-**Feedback email:** aac@communitystack.io
+**Feedback email:** aac@advocatelabs.ai
 
 **Marketing URL:** https://www.ruggedspeech.dev
 
@@ -57,12 +57,12 @@ Please try, and tell us what happens:
 Known gaps: the iPhone layout of Parent Mode is tight (use an iPad for set-up), a few screens still say "this device"
 where they could say "this iPad", and the Apple TV app is not in this build.
 
-Nothing is sent anywhere, so we only know what you tell us. Please email aac@communitystack.io, or use TestFlight's
+Nothing is sent anywhere, so we only know what you tell us. Please email aac@advocatelabs.ai, or use TestFlight's
 "Send Beta Feedback" with a screenshot.
 
 ## Beta App Review information (only for outside testers)
 
-- **Contact:** your name, phone and aac@communitystack.io
+- **Contact:** your name, phone and aac@advocatelabs.ai
 - **Sign-in required:** No. There are no accounts.
 - **Notes for the reviewer:** "A communication (AAC) app for children with speech difficulties. It needs no account and
   no internet, and collects no data. Camera and microphone are used only when an adult chooses to take a photo or

@@ -119,7 +119,7 @@ It has **not** been added for you.
 
 ## App Review Information
 
-- **Contact:** your name, a phone number Apple can reach, and aac@communitystack.io. (Apple may call.)
+- **Contact:** your name, a phone number Apple can reach, and aac@advocatelabs.ai. (Apple may call.)
 - **Sign-in required:** No. There are no accounts.
 - **Demo account:** not needed.
 
