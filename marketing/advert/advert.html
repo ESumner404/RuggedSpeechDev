@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Rugged Speech: the 60 second advert</title>
+<style>
+@import url('fonts/fonts-local.css');
+:root {
+  --navy: #0E1E2F; --navy2: #17293C; --navy3: #22384F;
+  --yellow: #FFC72C; --cream: #F1EFE8; --ink: #0E1E2F; --orange: #E8761A; --white: #FFFFFF;
+  --display: 'Poppins', sans-serif; --body: 'Atkinson Hyperlegible', sans-serif; --mono: 'Atkinson Hyperlegible Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--navy); }
+body { font-family: var(--body); color: var(--white); position: relative; }
+.scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.navy { background: radial-gradient(ellipse at 28% 20%, #1d3248 0%, var(--navy) 60%); }
+.cream { background: var(--cream); color: var(--ink); }
+.abs { position: absolute; }
+.eyebrow { font-family: var(--mono); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 28px; }
+.h { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
+.sub { font-family: var(--body); font-weight: 400; line-height: 1.35; }
+.yellow { color: var(--yellow); }
+.src { font-family: var(--mono); font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: #8fa3b8; }
+
+/* devices */
+.tablet { position: absolute; background: #0a0e13; border-radius: 46px; padding: 22px; box-shadow: 0 40px 80px rgba(0,0,0,.35), inset 0 0 0 3px #1c242d; }
+.tablet .screen { border-radius: 22px; }
+.screen { position: relative; overflow: hidden; background: #fff; aspect-ratio: 1280 / 800; }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ripple { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 6px solid var(--orange); background: rgba(232,118,26,.25); opacity: 0; pointer-events: none; }
+.finger { position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(14,30,47,.55); border: 4px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.4); opacity: 0; pointer-events: none; }
+.laptop { position: absolute; }
+.laptop .lid { background: #0a0e13; border-radius: 22px 22px 6px 6px; padding: 16px 16px 20px; box-shadow: inset 0 0 0 3px #1c242d; }
+.laptop .base { height: 18px; margin: 0 -30px; background: linear-gradient(#cfd4da, #9aa2ab); border-radius: 0 0 26px 26px; box-shadow: 0 30px 50px rgba(0,0,0,.35); }
+.phone { position: absolute; background: #0a0e13; border-radius: 64px; padding: 16px; box-shadow: 0 40px 70px rgba(0,0,0,.4), inset 0 0 0 3px #1c242d; }
+.phone .screen { aspect-ratio: 390 / 844; border-radius: 50px; }
+.watch { position: absolute; background: #0a0e13; border-radius: 74px; padding: 14px; box-shadow: 0 30px 50px rgba(0,0,0,.4), inset 0 0 0 3px #2a3541; }
+.watch .screen { aspect-ratio: 422 / 514; border-radius: 60px; background: #000; }
+.watch::before { content: ''; position: absolute; right: -14px; top: 38%; width: 14px; height: 70px; border-radius: 0 8px 8px 0; background: #2a3541; }
+.tv { position: absolute; }
+.tv .frame { background: #05080b; border-radius: 16px; padding: 10px; box-shadow: 0 40px 80px rgba(0,0,0,.5); }
+.tv .screen { aspect-ratio: 16 / 9; border-radius: 6px; }
+.tv .stand { width: 120px; height: 34px; margin: 0 auto; background: linear-gradient(#aab1b9, #7b838c); border-radius: 0 0 12px 12px; }
+.label { font-family: var(--mono); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 24px; color: #cfdbe8; text-align: center; margin-top: 18px; }
+.beta { display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 6px; background: var(--yellow); color: var(--navy); font-size: 18px; letter-spacing: .08em; }
+.chip { position: absolute; display: flex; align-items: center; gap: 18px; background: #fff; color: var(--ink); border-radius: 22px; padding: 18px 28px 18px 18px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+.chip .spk { width: 62px; height: 62px; border-radius: 16px; background: var(--yellow); display: grid; place-items: center; }
+.chip small { display: block; font-family: var(--mono); font-size: 18px; letter-spacing: .12em; text-transform: uppercase; color: #5a6b7c; }
+.chip b { font-family: var(--display); font-weight: 700; font-size: 44px; letter-spacing: -.02em; }
+.card { position: absolute; background: var(--navy2); border-radius: 28px; padding: 40px 44px; box-shadow: 0 30px 60px rgba(0,0,0,.35); border: 2px solid #2b4259; }
+.card .n { font-family: var(--display); font-weight: 800; font-size: 100px; letter-spacing: -.04em; color: var(--yellow); line-height: 1; }
+.card .t { font-family: var(--body); font-weight: 700; font-size: 40px; line-height: 1.2; margin-top: 18px; }
+.bullet { position: absolute; display: flex; align-items: center; gap: 26px; font-family: var(--display); font-weight: 700; font-size: 58px; letter-spacing: -.02em; }
+.bullet i { width: 58px; height: 58px; border-radius: 16px; background: var(--yellow); display: grid; place-items: center; flex: none; }
+.promise { position: absolute; font-family: var(--display); font-weight: 800; font-size: 108px; letter-spacing: -.03em; display: flex; align-items: center; gap: 30px; }
+.promise::before { content: ''; width: 46px; height: 46px; border-top: 12px solid var(--yellow); border-left: 12px solid var(--yellow); border-radius: 10px 0 0 0; flex: none; }
+.link path { fill: none; stroke: var(--yellow); stroke-width: 5; stroke-dasharray: 4 16; stroke-linecap: round; }
+.callout { position: absolute; border: 8px solid var(--orange); border-radius: 18px; box-shadow: 0 0 0 9999px rgba(14,30,47,0); }
+.tag { position: absolute; background: var(--orange); color: #fff; font-family: var(--display); font-weight: 700; font-size: 34px; padding: 12px 24px; border-radius: 14px; box-shadow: 0 14px 30px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+
+<script src="shots/taps.js"></script>
+<script>
+// ---------- a tiny, frame-exact timeline: everything is a function of the time ----------
+const anims = [];
+const texts = [];
+const SFX = []; // [seconds, 'tick' | 'ding' | 'whoosh']
+const CUE = {}; // voice-over line id -> the second it starts (audio/lines.txt)
+const cue = (id, t) => { CUE[id] = t; };
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+function anim(node, frames, t0, dur, ease = EASE) {
+  const a = node.animate(frames, { delay: t0 * 1000, duration: Math.max(dur, 0.001) * 1000, easing: ease, fill: 'both' });
+  a.pause();
+  anims.push(a);
+  return a;
+}
+window.seek = (t) => { for (const a of anims) a.currentTime = t * 1000; for (const f of texts) f(t); };
+window.SFX = SFX;
+window.CUES = CUE;
+const html = (s) => { const d = document.createElement('div'); d.innerHTML = s.trim(); return d.firstElementChild; };
+const add = (parent, node) => { parent.appendChild(node); return node; };
+const at = (node, style) => { Object.assign(node.style, style); return node; };
+
+function scene(cls, t0, t1, fadeIn = 0.35, fadeOut = 0.35) {
+  const s = html(`<div class="scene ${cls}"></div>`);
+  document.body.appendChild(s);
+  const total = t1 - t0 + fadeOut;
+  anim(s, [{ opacity: 0, offset: 0 }, { opacity: 1, offset: fadeIn / total }, { opacity: 1, offset: (total - fadeOut) / total }, { opacity: 0, offset: 1 }], t0, total, 'linear');
+  return s;
+}
+function pop(node, t, dy = 36, dur = 0.55) {
+  dy = Math.min(dy, 14);
+  anim(node, [{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'translateY(0)' }], t, dur);
+}
+function slideIn(node, t, dx = -80, dur = 0.6) {
+  dx = Math.max(-20, Math.min(20, dx));
+  anim(node, [{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: 'translateX(0)' }], t, dur);
+}
+function showAt(node, t) { anim(node, [{ opacity: 0 }, { opacity: 1 }], t, 0.001, 'steps(1, end)'); }
+function hideAt(node, t) { anim(node, [{ opacity: 1 }, { opacity: 0 }], t, 0.001, 'steps(1, end)'); }
+function fadeIn(node, t, dur = 0.5) { anim(node, [{ opacity: 0 }, { opacity: 1 }], t, dur, 'linear'); }
+function drift(node, t0, t1, from, to) { anim(node, [{ transform: from }, { transform: to }], t0, t1 - t0, 'linear'); }
+
+const SHOT = (n) => `shots/${n}.png`;
+function screenOf(imgs, w, firstAt) {
+  // imgs: [[name, t]]; later images cover earlier ones. The first is always visible.
+  const sc = html(`<div class="screen" style="width:${w}px"></div>`);
+  imgs.forEach(([name, t], i) => {
+    const im = html(`<img src="${SHOT(name)}" alt="">`);
+    sc.appendChild(im);
+    if (i > 0) showAt(im, t);
+  });
+  return sc;
+}
+// Taps: a finger travels between points (in the picture's own 1280x800 pixels) and a ring opens at each one.
+function taps(sc, list, srcW = 1280, srcH = 800) {
+  const f = html('<div class="finger"></div>');
+  sc.appendChild(f);
+  const pct = (p) => [(p[0] / srcW) * 100, (p[1] / srcH) * 100];
+  const t0 = list[0].t - 0.45, t1 = list[list.length - 1].t + 0.5;
+  const span = t1 - t0;
+  const frames = [];
+  const first = pct(list[0].p);
+  frames.push({ left: `${first[0]}%`, top: `${first[1] + 8}%`, opacity: 0, offset: 0 });
+  list.forEach((tp) => {
+    const q = pct(tp.p);
+    frames.push({ left: `${q[0]}%`, top: `${q[1]}%`, opacity: 1, offset: Math.min(0.999, (tp.t - 0.05 - t0) / span) });
+    frames.push({ left: `${q[0]}%`, top: `${q[1]}%`, opacity: 1, offset: Math.min(0.999, (tp.t + 0.18 - t0) / span) });
+  });
+  frames.push({ left: `${pct(list[list.length - 1].p)[0]}%`, top: `${pct(list[list.length - 1].p)[1]}%`, opacity: 0, offset: 1 });
+  anim(f, frames, t0, span, 'ease-in-out');
+  list.forEach((tp) => {
+    const q = pct(tp.p);
+    const r = html(`<div class="ripple" style="left:${q[0]}%;top:${q[1]}%"></div>`);
+    sc.appendChild(r);
+    anim(r, [{ opacity: 0, transform: 'scale(.3)', offset: 0 }, { opacity: 0.95, transform: 'scale(.3)', offset: 0.001 }, { opacity: 0, transform: 'scale(1.7)', offset: 1 }], tp.t, 0.55, 'ease-out');
+    SFX.push([tp.t, 'tick']);
+  });
+}
+// A photograph filling the screen, with a slow push in or pull out.
+function photo(parent, file, t0, t1, { pos = '50% 50%', origin = '50% 50%', from = 'scale(1)', to = 'scale(1.1)' } = {}) {
+  const im = at(html(`<img class="abs" src="assets/${file}" alt="">`), { left: 0, top: 0, width: '1920px', height: '1080px', objectFit: 'cover', objectPosition: pos, transformOrigin: origin });
+  parent.appendChild(im);
+  drift(im, t0, t1, from, to);
+  return im;
+}
+const veil = (parent, css) => { const v = at(html('<div class="abs"></div>'), { inset: 0, background: css }); parent.appendChild(v); return v; };
+const tablet = (w) => html(`<div class="tablet" style="width:${w + 44}px"></div>`);
+const sparkle = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1c2.9.9 5 3.5 5 6.7s-2.1 5.800-5 6.700v2.100c4-.9 7-4.500 7-8.800S18 4.100 14 3.200z" fill="#0E1E2F"/></svg>';
+const logoSvg = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><g fill="none" stroke="#FFC72C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 32V14a4 4 0 0 1 4-4h18"/><path d="M68 10h18a4 4 0 0 1 4 4v18"/><path d="M10 68v18a4 4 0 0 0 4 4h18"/><path d="M68 90h18a4 4 0 0 0 4-4V68"/></g><rect x="26" y="30" width="48" height="32" rx="8" fill="#FFFFFF"/><path d="M34 60h12l-12 14z" fill="#FFFFFF"/></svg>`;
+const speakerChip = (small, big, x, y, t) => {
+  const c = html(`<div class="chip" style="left:${x}px;top:${y}px"><span class="spk">${sparkle}</span><span><small>${small}</small><b>${big}</b></span></div>`);
+  pop(c, t, 28, 0.5);
+  SFX.push([t, 'ding']);
+  return c;
+};
+
+// The film follows one day. The tablet stays exactly where it is, and the day changes around it: the buttons never move.
+const S = { s1: 0, s2: 9.0, s3: 13.0, s4: 20.2, s5: 25.2, s6: 35.5, s7: 40.0, s8: 46.6, s9: 50.5, end: 60 };
+cue('n01', 0.6); cue('n02', 2.9); cue('n03', S.s2 + 0.3);
+cue('n04', S.s3 + 1.3); cue('a01', S.s3 + 5.2);
+cue('n05', S.s4 + 0.2);
+cue('n06', S.s5 + 0.3); cue('a02', S.s5 + 3.7); cue('n06b', S.s5 + 6.4); cue('a03', S.s5 + 8.0);
+cue('n07', S.s6 + 0.2); cue('n08', S.s7 + 0.3); cue('n08b', S.s8 + 0.2);
+cue('n09', S.s9 + 0.3); cue('n10', S.s9 + 4.8);
+const T = window.TAPS;
+
+// a day scene: a photograph, the time of day, one word for it, and a line showing how far through the day we are
+const DAY = [['7:30', 's3'], ['9:00', 's4'], ['11:30', 's5'], ['3:30', 's6']];
+function dayScene(key, t0, t1, photoFile, opts) {
+  const s = scene('navy', t0, t1, 0.4, 0.4);
+  photo(s, photoFile, t0, t1 + 0.4, { origin: opts.origin, from: 'scale(1.0)', to: 'scale(1.12)' });
+  const v = veil(s, 'linear-gradient(90deg, rgba(14,30,47,.92) 0%, rgba(14,30,47,.55) 45%, rgba(14,30,47,.1) 100%)');
+  if (opts.heroAt) anim(v, [{ background: 'linear-gradient(90deg, rgba(14,30,47,.92) 0%, rgba(14,30,47,.55) 45%, rgba(14,30,47,.1) 100%)' }, { background: 'linear-gradient(90deg, rgba(14,30,47,.9) 0%, rgba(14,30,47,.7) 100%)' }], opts.heroAt - 0.2, 0.6, 'linear');
+  const eb = at(html(`<div class="eyebrow yellow abs" style="font-size:34px">${opts.time}</div>`), { left: '96px', top: '150px' });
+  const h = at(html(`<div class="h abs" style="font-size:${opts.size || 140}px;width:640px">${opts.word}</div>`), { left: '96px', top: '200px' });
+  add(s, eb); add(s, h); fadeIn(eb, t0 + 0.3); pop(h, t0 + 0.4, 40, 0.6);
+  if (opts.sub) { const p = at(html(`<div class="sub abs" style="font-size:42px;width:560px;color:#cfdbe8">${opts.sub}</div>`), { left: '96px', top: '560px' }); add(s, p); pop(p, opts.subAt, 30, 0.5); }
+  // the day, as a line along the bottom
+  const bar = at(html('<div class="abs" style="width:560px;height:4px;background:rgba(255,255,255,.25);border-radius:2px"></div>'), { left: '96px', top: '992px' });
+  add(s, bar);
+  DAY.forEach(([label, k], i) => {
+    const on = k === key;
+    const tick = at(html(`<div class="abs" style="width:${on ? 26 : 16}px;height:${on ? 26 : 16}px;border-radius:50%;background:${on ? '#FFC72C' : '#8fa3b8'}"></div>`), { left: `${96 + i * 180 - (on ? 13 : 8)}px`, top: `${994 - (on ? 13 : 8)}px` });
+    const lb = at(html(`<div class="src abs" style="font-size:22px;color:${on ? '#FFC72C' : '#8fa3b8'}">${label}</div>`), { left: `${96 + i * 180 - 24}px`, top: '1018px' });
+    add(s, tick); add(s, lb);
+  });
+  return s;
+}
+
+// =============== 1. Everyone has something to say (0 to 9.4) ===============
+{
+  const s = scene('navy', S.s1, S.s2, 0.2, 0.4);
+  const ph = photo(s, 'feelings-night.jpg', 0, 10, { origin: '48% 58%', from: 'scale(1.3)', to: 'scale(1.0)' });
+  anim(ph, [{ opacity: 0 }, { opacity: 1 }], 0.2, 3.2, 'linear');
+  veil(s, 'linear-gradient(90deg, rgba(14,30,47,.9) 0%, rgba(14,30,47,.7) 45%, rgba(14,30,47,.2) 100%)');
+  const logo = at(html(`<div class="abs">${logoSvg(110)}</div>`), { left: '96px', top: '70px' });
+  add(s, logo); fadeIn(logo, 0.6);
+  const say = at(html('<div class="h abs" style="font-size:150px;width:1300px"></div>'), { left: '96px', top: '300px' });
+  add(s, say);
+  const words = ['Everyone', 'has', 'something', 'to', 'say.'];
+  texts.push((t) => {
+    const n = t < 0.6 ? 0 : Math.min(words.length, 1 + Math.floor((t - 0.6) / 0.36));
+    say.innerHTML = words.slice(0, n).join(' ');
+  });
+  anim(say, [{ opacity: 1 }, { opacity: 0 }], 2.7, 0.4, 'linear');
+  const eb = at(html('<div class="eyebrow yellow abs">In the UK today</div>'), { left: '96px', top: '260px' });
+  add(s, eb); fadeIn(eb, 3.2);
+  const num = at(html('<div class="h abs yellow" style="font-size:300px"></div>'), { left: '88px', top: '300px' });
+  add(s, num);
+  texts.push((t) => {
+    const k = Math.min(1, Math.max(0, (t - 3.3) / 2.0));
+    const v = (1.9 * (1 - Math.pow(1 - k, 3))).toFixed(1);
+    num.innerHTML = t < 3.3 ? '' : `${v}<span style="font-size:150px;letter-spacing:-.02em;color:#fff"> million</span>`;
+  });
+  const line = at(html('<div class="h abs" style="font-size:72px;width:1300px">children and young people find talking, and understanding words, hard.</div>'), { left: '96px', top: '650px' });
+  add(s, line); pop(line, 5.2);
+  const src = at(html('<div class="src abs">Speech and Language UK, 2023</div>'), { left: '96px', top: '960px' });
+  add(s, src); fadeIn(src, 6.4);
+  const more = at(html('<div class="src abs" style="left:96px;top:900px;color:#cfdbe8;font-size:26px">Over 700,000 autistic people · About 316,000 who could benefit from AAC · Thousands still go without</div>'), {});
+  add(s, more); fadeIn(more, 7.1);
+}
+
+// =============== 2. Meet Rugged Speech (9.4 to 13.4) ===============
+{
+  const s = scene('navy', S.s2, S.s3, 0.45, 0.4);
+  photo(s, 'feelings-held.jpg', S.s2, S.s3 + 0.4, { origin: '70% 55%', from: 'scale(1.0)', to: 'scale(1.1)' });
+  veil(s, 'linear-gradient(90deg, rgba(14,30,47,.92) 0%, rgba(14,30,47,.7) 50%, rgba(14,30,47,.08) 100%)');
+  const lg = at(html(`<div class="abs">${logoSvg(150)}</div>`), { left: '110px', top: '250px' });
+  add(s, lg); pop(lg, S.s2 + 0.3);
+  const t = at(html('<div class="h abs" style="font-size:170px">Rugged<br>Speech</div>'), { left: '100px', top: '430px' });
+  add(s, t); pop(t, S.s2 + 0.6, 50, 0.7);
+  const tag = at(html('<div class="h abs yellow" style="font-size:62px">Free. Built to be dropped.</div>'), { left: '108px', top: '800px' });
+  add(s, tag); pop(tag, S.s2 + 2.0);
+}
+
+// =============== 3. Morning: Talk (13.4 to 21.1) ===============
+{
+  const s = dayScene('s3', S.s3, S.s4, 'feelings-table.jpg', { time: '7:30 am', word: 'Breakfast', size: 120, origin: '50% 60%', heroAt: S.s3 + 1.6, sub: 'Press a word. Every word lights up as it is said.', subAt: S.s3 + 2.4 });
+  add(s, speakerChip('Says', 'I like juice.', 770, 900, S.s3 + 5.1));
+}
+
+// =============== 4. School (21.1 to 27.1) ===============
+{
+  const s = dayScene('s4', S.s4, S.s5, 'school-mode.jpg', { time: '9:00 am', word: 'School Mode', size: 112, origin: '50% 50%', heroAt: S.s4 + 1.5, sub: 'Staff set it up. The child sees what is now, and what is next.', subAt: S.s4 + 2.0 });
+}
+
+// =============== 5. Feelings and My body (27.1 to 37.9) ===============
+{
+  const s = dayScene('s5', S.s5, S.s6, 'feelings-held.jpg', { time: '11:30 am', word: 'When it feels too big', size: 92, origin: '30% 55%', heroAt: S.s5 + 0.3, sub: 'Say how you feel, and how much. Show exactly where.', subAt: S.s5 + 0.8 });
+  add(s, speakerChip('Says', 'I’m worried. A lot.', 770, 900, S.s5 + 3.7));
+  add(s, speakerChip('Says', 'My tummy hurts a lot.', 770, 900, S.s5 + 8.0));
+  // the first chip gives way to the second
+  anim(s.children[s.children.length - 2], [{ opacity: 1 }, { opacity: 0 }], S.s5 + 6.0, 0.3, 'linear');
+}
+
+// =============== 6. Play (37.9 to 42.9) ===============
+{
+  const s = dayScene('s6', S.s6, S.s7, 'piano-held.jpg', { time: '3:30 pm', word: 'Time to play', size: 110, origin: '70% 45%', heroAt: S.s6 + 1.6, sub: 'No scores. No clocks.', subAt: S.s6 + 2.2 });
+}
+
+// =============== 7. The iPad and the Apple TV, linked (40.0 to 46.6) ===============
+{
+  const d = S.s7;
+  const s = scene('navy', S.s7, S.s8, 0.4, 0.4);
+  const eb = at(html('<div class="eyebrow yellow abs">Linked</div>'), { left: '96px', top: '90px' });
+  add(s, eb); fadeIn(eb, d + 0.1);
+  const h = at(html('<div class="h abs" style="font-size:96px;width:1700px">The iPad, and the big screen.</div>'), { left: '96px', top: '140px' });
+  add(s, h); pop(h, d + 0.15);
+  // the iPad on the left, the television on the right, a line of home wifi between them
+  const IPW = 640, TVW = 780;
+  const ip = at(html(`<div class="tablet" style="left:96px;top:390px;width:${IPW + 36}px;border-radius:34px;padding:18px"><div class="screen" style="width:${IPW}px;aspect-ratio:1024/768;border-radius:16px"><img src="shots/ipad-talk.png" alt=""></div></div>`), {});
+  const ipl = at(html('<div class="label abs" style="left:96px;top:930px;width:676px">iPad<span class="beta">BETA</span></div>'), {});
+  add(s, ip); add(s, ipl); pop(ip, d + 0.4); pop(ipl, d + 0.4);
+  const tv = at(html(`<div class="tv" style="left:1010px;top:360px;width:${TVW + 20}px"><div class="frame"><div class="screen" id="tvscreen"><img src="shots/tv-talk.png" alt=""></div></div><div class="stand"></div><div class="label">Apple TV<span class="beta">BETA</span></div></div>`), {});
+  add(s, tv); pop(tv, d + 1.0);
+  const tvScreen = tv.querySelector('.screen');
+  tvScreen.style.width = `${TVW}px`;
+  // the television's sentence strip, showing the words the iPad is building
+  const mask = at(html('<div class="abs"></div>'), { left: '5.7%', top: '19.5%', width: '54%', height: '8%', background: 'linear-gradient(90deg, rgb(51,56,61), rgb(49,54,58))' });
+  tvScreen.appendChild(mask); showAt(mask, d + 2.2);
+  const strip = at(html('<div class="abs" style="left:5.9%;top:20.2%;height:6.8%;display:flex;gap:.7%;align-items:stretch"></div>'), {});
+  tvScreen.appendChild(strip);
+  const tvChip = (txt, t) => {
+    const c = html(`<div style="display:grid;place-items:center;padding:0 ${Math.round(TVW * 0.012)}px;border-radius:10px;background:#EEF0FF;color:#0E1E2F;font:700 ${Math.round(TVW * 0.024)}px var(--body)">${txt}</div>`);
+    strip.appendChild(c); pop(c, t, 6, 0.35);
+  };
+  tvChip('I', d + 2.4); tvChip('want', d + 2.4); tvChip('more', d + 4.0);
+  // the same on the iPad: "more" is pressed, and joins "I want"
+  const ipScreen = ip.querySelector('.screen');
+  const k = IPW / 1024;
+  const ipChip = at(html(`<div class="abs" style="left:${143 * k}px;top:${168 * k}px;height:${60 * k}px;width:${76 * k}px;display:grid;place-items:center;border-radius:${8 * k}px;background:#EEF0FF;border:${2 * k}px solid #D3D8EE;color:#0E1E2F;font:600 ${20 * k}px var(--body)">more</div>`), {});
+  ipScreen.appendChild(ipChip); showAt(ipChip, d + 3.2);
+  taps(ipScreen, [{ t: d + 3.2, p: [890, 305] }], 1024, 768);
+  // the link: a dotted line with a house in the middle, and a spot of light that runs along it
+  const svg = html(`<svg class="abs link" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0"><path id="lnk" d="M800 640 C 860 640, 900 640, 1000 640"/></svg>`);
+  add(s, svg);
+  anim(svg.querySelector('path'), [{ strokeDashoffset: '0px', opacity: 0, offset: 0 }, { opacity: 1, offset: 0.04 }, { strokeDashoffset: '-300px', opacity: 1, offset: 1 }], d + 1.8, 5, 'linear');
+  const house = at(html('<div class="abs" style="width:92px;height:92px;border-radius:50%;background:#FFC72C;display:grid;place-items:center"><svg width="52" height="52" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="#0E1E2F"/></svg></div>'), { left: '858px', top: '594px' });
+  add(s, house); pop(house, d + 2.2, 6, 0.4);
+  const hl = at(html('<div class="src abs" style="left:790px;top:704px;width:230px;text-align:center;color:#cfdbe8;font-size:22px">Home wifi</div>'), {});
+  add(s, hl); fadeIn(hl, d + 2.6);
+  const pulse = (t) => {
+    const dot = at(html('<div class="abs" style="width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(255,199,44,.55);top:627px"></div>'), {});
+    s.appendChild(dot);
+    anim(dot, [{ opacity: 0, left: '804px', offset: 0 }, { opacity: 1, left: '830px', offset: 0.1 }, { opacity: 1, left: '960px', offset: 0.9 }, { opacity: 0, left: '1000px', offset: 1 }], t, 0.7, 'ease-in-out');
+  };
+  pulse(d + 2.2); pulse(d + 3.4);
+  const note = at(html('<div class="tag" style="font-size:30px">Nothing goes online</div>'), { left: '770px', top: '985px' });
+  add(s, note); pop(note, d + 4.6, 8, 0.4);
+  SFX.push([d + 3.2, 'tick']);
+}
+
+// =============== 7b. And everything else (46.6 to 50.5) ===============
+{
+  const d = S.s8;
+  const s = scene('navy', S.s8, S.s9, 0.4, 0.4);
+  const eb = at(html('<div class="eyebrow yellow abs">One app</div>'), { left: '96px', top: '90px' });
+  add(s, eb); fadeIn(eb, d + 0.1);
+  const h = at(html('<div class="h abs" style="font-size:104px;width:820px">Every device in the home.</div>'), { left: '96px', top: '140px' });
+  add(s, h); pop(h, d + 0.15);
+  const p = at(html('<div class="sub abs" style="font-size:42px;width:760px;color:#cfdbe8">Linked over your home network. Nothing goes online.</div>'), { left: '96px', top: '400px' });
+  add(s, p); pop(p, d + 0.5);
+  const svg = html(`<svg class="abs link" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0"><path d="M900 660 C 940 590, 1380 640, 1420 540"/><path d="M900 660 C 980 590, 1200 570, 1265 640"/><path d="M900 660 C 1100 540, 1500 580, 1595 710"/><path d="M900 660 C 800 580, 460 560, 356 620"/></svg>`);
+  add(s, svg);
+  [d + 0.2, d + 2.0, d + 2.9, d + 0.7].forEach((t, i) => {
+    anim(svg.querySelectorAll('path')[i], [{ strokeDashoffset: '0px', opacity: 0, offset: 0 }, { opacity: 1, offset: 0.06 }, { strokeDashoffset: '-400px', opacity: 1, offset: 1 }], t, 5, 'linear');
+  });
+  const tv = at(html('<div class="tv" style="width:720px"><div class="frame"><div class="screen"><img src="shots/tv-talk.png" alt=""></div></div><div class="stand"></div><div class="label">Apple TV<span class="beta">BETA</span></div></div>'), { left: '1060px', top: '44px' });
+  add(s, tv); pop(tv, d + 0.0, 8, 0.4);
+  const lp = at(html('<div class="laptop" style="width:520px"><div class="lid"><div class="screen"><img src="shots/talk-2.png" alt=""></div></div><div class="base"></div><div class="label">Windows and Mac</div></div>'), { left: '96px', top: '620px' });
+  add(s, lp); pop(lp, d + 0.7, 8, 0.5);
+  const ip = at(html('<div class="tablet" style="width:400px;left:700px;top:660px;border-radius:34px;padding:16px"><div class="screen" style="aspect-ratio:1024/768;border-radius:18px"><img src="shots/ipad-talk.png" alt=""></div></div>'), {});
+  const ipl = at(html('<div class="label abs" style="left:700px;top:988px;width:400px">iPad<span class="beta">BETA</span></div>'), {});
+  add(s, ip); add(s, ipl); pop(ip, d + 0.0, 8, 0.4); pop(ipl, d + 0.0, 8, 0.4);
+  const ph = at(html('<div class="phone" style="left:1180px;top:640px;width:170px;border-radius:44px;padding:12px"><div class="screen" style="border-radius:34px"><img src="shots/phone-talk.png" alt=""></div></div>'), {});
+  const phl = at(html('<div class="label abs" style="left:1135px;top:988px;width:260px">iPhone<span class="beta">BETA</span></div>'), {});
+  add(s, ph); add(s, phl); pop(ph, d + 2.0, 8, 0.5); pop(phl, d + 2.0, 8, 0.5);
+  const wt = at(html('<div class="watch" style="left:1520px;top:720px;width:190px;border-radius:56px;padding:12px"><div class="screen" style="border-radius:44px"><img src="shots/watch-0.png" alt=""></div></div>'), {});
+  const wtl = at(html('<div class="label abs" style="left:1440px;top:988px;width:350px">Apple Watch<span class="beta">BETA</span></div>'), {});
+  add(s, wt); add(s, wtl); pop(wt, d + 2.9, 8, 0.5); pop(wtl, d + 2.9, 8, 0.5);
+}
+
+// =============== 8. The buttons never move, and the end (50.5 to 60) ===============
+{
+  const e = S.s9;
+  const s = scene('navy', S.s9, S.end, 0.4, 0);
+  const group = at(html('<div class="abs" style="inset:0"></div>'), {});
+  add(s, group);
+  anim(group, [{ opacity: 1 }, { opacity: 0 }], e + 4.3, 0.5, 'linear');
+  [['piano-garden.jpg', 0], ['feelings-table.jpg', 1.0], ['school-mode.jpg', 2.0], ['feelings-night.jpg', 3.0]].forEach(([f, dt]) => {
+    const im = photo(group, f, e + dt, e + dt + 3, { origin: '60% 55%', from: 'scale(1.0)', to: 'scale(1.08)' });
+    if (dt > 0) fadeIn(im, e + dt, 0.5);
+  });
+  veil(group, 'linear-gradient(90deg, rgba(14,30,47,.88) 0%, rgba(14,30,47,.6) 50%, rgba(14,30,47,.25) 100%)');
+  const eb = at(html('<div class="eyebrow yellow abs">Wherever you are</div>'), { left: '96px', top: '300px' });
+  const h = at(html('<div class="h abs" style="font-size:120px;width:640px">The buttons never move.</div>'), { left: '96px', top: '350px' });
+  group.appendChild(eb); group.appendChild(h); fadeIn(eb, e + 0.3); pop(h, e + 0.4, 10, 0.6);
+  const same = at(tablet(1060), { left: '740px', top: '168px' });
+  same.appendChild(html(`<div class="screen" style="width:1060px"><img src="${SHOT('talk-0')}" alt=""></div>`));
+  group.appendChild(same); pop(same, e + 0.1, 0, 0.5);
+  const end = at(html('<div class="abs" style="inset:0"></div>'), {});
+  add(s, end); fadeIn(end, e + 4.6, 0.6);
+  photo(end, 'piano-garden.jpg', e + 4.6, S.end + 0.4, { origin: '50% 55%', from: 'scale(1.05)', to: 'scale(1.0)' });
+  veil(end, 'radial-gradient(ellipse at 50% 50%, rgba(14,30,47,.9) 0%, rgba(14,30,47,.78) 60%, rgba(14,30,47,.55) 100%)');
+  const lg = at(html(`<div class="abs" style="left:0;width:1920px;text-align:center;top:150px">${logoSvg(170)}</div>`), {});
+  const t1 = at(html('<div class="h abs" style="left:0;width:1920px;text-align:center;top:360px;font-size:150px">Rugged Speech</div>'), {});
+  const t2 = at(html('<div class="h abs yellow" style="left:0;width:1920px;text-align:center;top:560px;font-size:110px">ruggedspeech.dev</div>'), {});
+  const t3 = at(html('<div class="sub abs" style="left:0;width:1920px;text-align:center;top:740px;font-size:50px;font-weight:700">Free for every family and school.</div>'), {});
+  const t4 = at(html('<div class="src abs" style="left:0;width:1920px;text-align:center;top:930px;color:#fff;font-size:24px">Works without wifi · No accounts · Apple apps in beta · Windows and Mac available now</div>'), {});
+  [lg, t1, t2, t3, t4].forEach((n) => end.appendChild(n));
+  pop(lg, e + 4.8); pop(t1, e + 5.0); pop(t2, e + 5.6); pop(t3, e + 6.4); fadeIn(t4, e + 7.0);
+}
+
+// =============== the tablet that stays put (13.4 to 42.9) ===============
+{
+  const hero = at(tablet(1060), { left: '740px', top: '168px' });
+  const sc = screenOf([
+    ['talk-0', 0], ['talk-1', S.s3 + 2.0], ['talk-2', S.s3 + 2.55], ['talk-3', S.s3 + 3.1], ['talk-4', S.s3 + 3.65], ['talk-5', S.s3 + 4.2],
+    ['home-school', S.s4 + 1.6], ['school-timetable', S.s4 + 3.8],
+    ['feel-0', S.s5 + 0.0], ['feel-1', S.s5 + 1.0], ['feel-2', S.s5 + 1.9], ['body-0', S.s5 + 6.2], ['body-1', S.s5 + 6.6], ['body-2', S.s5 + 7.6],
+    ['games-0', S.s6 + 1.7], ['piano-0', S.s6 + 2.5], ['snap-0', S.s6 + 3.1], ['draw-0', S.s6 + 3.7],
+  ], 1060);
+  hero.appendChild(sc);
+  taps(sc, [
+    { t: S.s3 + 2.0, p: T.talkI }, { t: S.s3 + 2.55, p: T.talkLike }, { t: S.s3 + 3.1, p: T.talkFood }, { t: S.s3 + 3.65, p: T.talkDrinks }, { t: S.s3 + 4.2, p: T.talkJuice }, { t: S.s3 + 4.9, p: T.speak },
+  ]);
+  taps(sc, [{ t: S.s5 + 1.0, p: T.worried }, { t: S.s5 + 1.9, p: T.feelALot }]);
+  taps(sc, [{ t: S.s5 + 6.6, p: T.tummy }, { t: S.s5 + 7.1, p: T.hurts }, { t: S.s5 + 7.6, p: T.bodyALot }]);
+  const co = html('<div class="callout" style="left:1.5%;top:19.5%;width:97%;height:11.5%"></div>');
+  sc.appendChild(co); pop(co, S.s4 + 2.4, 0, 0.4); anim(co, [{ opacity: 1 }, { opacity: 0 }], S.s4 + 3.6, 0.2, 'linear');
+  const tg = at(html('<div class="tag">Now → Next → Words for this</div>'), { left: '60px', top: '-52px' });
+  hero.appendChild(tg); pop(tg, S.s4 + 2.8, 20, 0.5); anim(tg, [{ opacity: 1 }, { opacity: 0 }], S.s4 + 3.6, 0.2, 'linear');
+  // seen between these seconds; the photographs have the screen to themselves for a moment at the start of each part
+  const wins = [[S.s3 + 1.6, S.s4], [S.s4 + 1.5, S.s6], [S.s6 + 1.6, S.s7]];
+  const pts = [];
+  wins.forEach(([a, b]) => { pts.push([a, 0], [a + 0.4, 1], [b - 0.3, 1], [b, 0]); });
+  const t0 = pts[0][0], t1 = pts[pts.length - 1][0], span = t1 - t0;
+  anim(hero, pts.map(([t, o]) => ({ opacity: o, offset: Math.min(1, Math.max(0, (t - t0) / span)) })), t0, span, 'linear');
+  // one continuous rise at the seams where the next window starts exactly as the last ends is fine: opacity returns to 1 after a 0 point
+  document.body.appendChild(hero);
+}
+</script>
+</body>
+</html>
